@@ -9,7 +9,7 @@ let package = Package(
     products: [
         .library(
             name: "Sentinel",
-            targets: ["Sentinel", "SentinelObjC"]
+            targets: ["Sentinel"]
         )
     ],
     targets: [
