@@ -25,8 +25,8 @@ final class SecurityEvaluatorTests: XCTestCase {
     }
 
     func testSecurityFlagCount() {
-        // Verify all 25 SecurityFlag cases exist
-        XCTAssertEqual(SecurityFlag.allCases.count, 25)
+        // Verify all 24 SecurityFlag cases exist
+        XCTAssertEqual(SecurityFlag.allCases.count, 24)
     }
 
     func testRiskLevelOrdering() {
