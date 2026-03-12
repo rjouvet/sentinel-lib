@@ -39,7 +39,7 @@ android/security-lib/src/test/kotlin/com/security/lib/SecurityEvaluatorTest.kt
    - ABI filters: `arm64-v8a`, `armeabi-v7a`, `x86_64`
    - No transitive runtime dependencies — all android SDK dependencies are `compileOnly` or provided
 
-2. **CMakeLists.txt**: declare `libsecurity_check` shared library from `native_checker.cpp`; set `CXX_VISIBILITY_PRESET hidden` so no symbols are exported by default
+2. **CMakeLists.txt**: declare `libsentinel` shared library from `native_checker.cpp`; set `CXX_VISIBILITY_PRESET hidden` so no symbols are exported by default
 
 3. **Native stub** (`native_checker.cpp`): empty implementation returning 0 for all check functions — real checks implemented in S-006 onwards. Declare all JNI function signatures now so the Kotlin bridge can compile.
 
@@ -68,25 +68,25 @@ android/security-lib/src/test/kotlin/com/security/lib/SecurityEvaluatorTest.kt
 ### Files to create
 
 ```
-ios/SecurityLib/SecurityLib.xcodeproj/
-ios/SecurityLib/Sources/Swift/SecurityEvaluating.swift
-ios/SecurityLib/Sources/Swift/SecurityEvaluator.swift
-ios/SecurityLib/Sources/Swift/UISecurityHelper.swift
-ios/SecurityLib/Sources/Swift/NetworkSecurityHelper.swift
-ios/SecurityLib/Sources/Swift/SecurityConfig.swift
-ios/SecurityLib/Sources/Swift/SecurityPolicy.swift
-ios/SecurityLib/Sources/Swift/SecurityReport.swift
-ios/SecurityLib/Sources/Swift/SecurityFlag.swift
-ios/SecurityLib/Sources/Swift/RiskLevel.swift
-ios/SecurityLib/Sources/ObjC/SecurityBridge.h             # C bridging header — stub
-ios/SecurityLib/Sources/ObjC/SecurityBridge.m             # stub
+ios/Sentinel/Sentinel.xcodeproj/
+ios/Sentinel/Sources/Swift/SecurityEvaluating.swift
+ios/Sentinel/Sources/Swift/SecurityEvaluator.swift
+ios/Sentinel/Sources/Swift/UISecurityHelper.swift
+ios/Sentinel/Sources/Swift/NetworkSecurityHelper.swift
+ios/Sentinel/Sources/Swift/SecurityConfig.swift
+ios/Sentinel/Sources/Swift/SecurityPolicy.swift
+ios/Sentinel/Sources/Swift/SecurityReport.swift
+ios/Sentinel/Sources/Swift/SecurityFlag.swift
+ios/Sentinel/Sources/Swift/RiskLevel.swift
+ios/Sentinel/Sources/ObjC/SecurityBridge.h             # C bridging header — stub
+ios/Sentinel/Sources/ObjC/SecurityBridge.m             # stub
 ios/Package.swift
-ios/SecurityLibTests/SecurityEvaluatorTests.swift
+ios/SentinelTests/SecurityEvaluatorTests.swift
 ```
 
 ### Implementation steps
 
-1. **Xcode project**: deployment target iOS 14.0; framework target `SecurityLib`; enable Swift strict concurrency; disable Objective-C compatibility header for internal types
+1. **Xcode project**: deployment target iOS 14.0; framework target `Sentinel`; enable Swift strict concurrency; disable Objective-C compatibility header for internal types
 
 2. **Public API types** — implement in full per architecture §6.2:
    - `SecurityEvaluating`: protocol with `evaluate() async`, `evaluateCamera(_:)`, `startCaptureWindow()`, `stopCaptureWindow()`
@@ -106,7 +106,7 @@ ios/SecurityLibTests/SecurityEvaluatorTests.swift
 5. **Test** (`SecurityEvaluatorTests.swift`): verify protocol conformance `let e: SecurityEvaluating = SecurityEvaluator()`; verify `SecurityConfig()` compiles; verify all `SecurityFlag` cases exist
 
 ### Acceptance gate
-`xcodebuild -scheme SecurityLib -configuration Release` succeeds; xcframework contains `arm64` (device) and `arm64`/`x86_64` (simulator) slices; `SecurityEvaluating` is accessible from a consumer Swift file.
+`xcodebuild -scheme Sentinel -configuration Release` succeeds; xcframework contains `arm64` (device) and `arm64`/`x86_64` (simulator) slices; `SecurityEvaluating` is accessible from a consumer Swift file.
 
 ---
 
@@ -122,11 +122,11 @@ android/security-lib/src/main/kotlin/com/security/lib/aggregation/ScoreEngine.kt
 android/security-lib/src/main/kotlin/com/security/lib/aggregation/PolicyEvaluator.kt    [new]
 android/security-lib/src/main/kotlin/com/security/lib/modules/SecurityModule.kt         [new — interface]
 android/security-lib/src/main/kotlin/com/security/lib/SecurityEvaluator.kt              [modify]
-ios/SecurityLib/Sources/Swift/Aggregation/SignalAggregator.swift                        [new]
-ios/SecurityLib/Sources/Swift/Aggregation/ScoreEngine.swift                             [new]
-ios/SecurityLib/Sources/Swift/Aggregation/PolicyEvaluator.swift                         [new]
-ios/SecurityLib/Sources/Swift/Modules/SecurityModule.swift                              [new — protocol]
-ios/SecurityLib/Sources/Swift/SecurityEvaluator.swift                                   [modify]
+ios/Sentinel/Sources/Swift/Aggregation/SignalAggregator.swift                        [new]
+ios/Sentinel/Sources/Swift/Aggregation/ScoreEngine.swift                             [new]
+ios/Sentinel/Sources/Swift/Aggregation/PolicyEvaluator.swift                         [new]
+ios/Sentinel/Sources/Swift/Modules/SecurityModule.swift                              [new — protocol]
+ios/Sentinel/Sources/Swift/SecurityEvaluator.swift                                   [modify]
 android/.../aggregation/SignalAggregatorTest.kt                                         [new]
 android/.../aggregation/ScoreEngineTest.kt                                              [new]
 ```
@@ -169,7 +169,7 @@ This story is largely satisfied by the types created in S-001/S-002. The work he
 
 ```
 android/security-lib/src/main/kotlin/com/security/lib/SecurityEvaluator.kt   [modify]
-ios/SecurityLib/Sources/Swift/SecurityEvaluator.swift                         [modify]
+ios/Sentinel/Sources/Swift/SecurityEvaluator.swift                         [modify]
 android/.../SecurityConfigTest.kt                                             [new]
 ```
 
@@ -194,8 +194,8 @@ android/security-lib/proguard-rules.pro                          [new — librar
 android/security-lib/consumer-rules.pro                          [modify — already created in S-001]
 android/security-lib/build.gradle.kts                            [modify — enable R8 full mode]
 android/security-lib/src/main/cpp/string_vault.h                 [modify — add XOR macro]
-ios/SecurityLib/swiftshield-config.yml                           [new]
-ios/SecurityLib/Sources/ObjC/string_vault.h                      [new — C XOR macro for iOS]
+ios/Sentinel/swiftshield-config.yml                           [new]
+ios/Sentinel/Sources/ObjC/string_vault.h                      [new — C XOR macro for iOS]
 ```
 
 ### Implementation steps
@@ -211,11 +211,11 @@ ios/SecurityLib/Sources/ObjC/string_vault.h                      [new — C XOR 
    - All sensitive string constants (su paths, jailbreak paths, Frida port, Magisk socket) must use `OBFSTR(...)` — never raw string literals. Apply this retroactively to any stubs added in S-001.
 
 3. **iOS SwiftShield** (`swiftshield-config.yml`):
-   - Point at the `SecurityLib` scheme
+   - Point at the `Sentinel` scheme
    - Exclusion list: `SecurityEvaluating`, `SecurityEvaluator`, `UISecurityHelper`, `NetworkSecurityHelper`, `SecurityConfig`, `SecurityPolicy`, `SecurityReport`, `SecurityFlag`, `RiskLevel` — all public API symbols must be excluded from renaming
    - Add SwiftShield as an Xcode build phase (run script, release only)
 
-4. **iOS C string obfuscation** (`ios/SecurityLib/Sources/ObjC/string_vault.h`): same `OBFSTR` macro reused from the shared `string_vault.h` or duplicated for the iOS C layer
+4. **iOS C string obfuscation** (`ios/Sentinel/Sources/ObjC/string_vault.h`): same `OBFSTR` macro reused from the shared `string_vault.h` or duplicated for the iOS C layer
 
 5. **Verification**: run `strings` on the release `.so`/`.dylib`; confirm that `/system/bin/su`, `/var/jb`, and `frida` are not present in plaintext
 

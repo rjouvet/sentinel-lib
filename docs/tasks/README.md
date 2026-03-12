@@ -162,7 +162,7 @@ security-lib/
 │   │   └── build.gradle.kts
 │   └── sample-app/
 ├── ios/
-│   ├── SecurityLib/
+│   ├── Sentinel/
 │   │   ├── Sources/Swift/
 │   │   │   ├── SecurityEvaluating.swift
 │   │   │   ├── SecurityEvaluator.swift
@@ -195,7 +195,7 @@ security-lib/
 │   │   │   ├── iOSBridge.h
 │   │   │   ├── iOSBridge.m
 │   │   │   └── string_vault.h
-│   │   └── SecurityLib.xcodeproj
+│   │   └── Sentinel.xcodeproj
 │   ├── Package.swift
 │   └── SampleApp/
 └── shared/

@@ -15,10 +15,10 @@
 ```
 android/security-lib/src/main/kotlin/com/security/lib/modules/SensorIntegrityModule.kt   [new]
 android/security-lib/src/main/kotlin/com/security/lib/SecurityEvaluator.kt               [modify — register module]
-ios/SecurityLib/Sources/Swift/Modules/SensorIntegrityModule.swift                         [new]
-ios/SecurityLib/Sources/Swift/SecurityEvaluator.swift                                     [modify — register module]
+ios/Sentinel/Sources/Swift/Modules/SensorIntegrityModule.swift                         [new]
+ios/Sentinel/Sources/Swift/SecurityEvaluator.swift                                     [modify — register module]
 android/.../modules/SensorIntegrityModuleTest.kt                                          [new]
-ios/SecurityLibTests/Modules/SensorIntegrityModuleTests.swift                             [new]
+ios/SentinelTests/Modules/SensorIntegrityModuleTests.swift                             [new]
 ```
 
 ### Implementation steps
@@ -43,9 +43,9 @@ ios/SecurityLibTests/Modules/SensorIntegrityModuleTests.swift                   
 
 ```
 android/security-lib/src/main/kotlin/com/security/lib/modules/SensorIntegrityModule.kt   [modify]
-ios/SecurityLib/Sources/Swift/Modules/SensorIntegrityModule.swift                         [modify]
+ios/Sentinel/Sources/Swift/Modules/SensorIntegrityModule.swift                         [modify]
 android/.../modules/SensorIntegrityModuleTest.kt                                          [modify]
-ios/SecurityLibTests/Modules/SensorIntegrityModuleTests.swift                             [modify]
+ios/SentinelTests/Modules/SensorIntegrityModuleTests.swift                             [modify]
 ```
 
 ### Implementation steps
@@ -76,10 +76,10 @@ ios/SecurityLibTests/Modules/SensorIntegrityModuleTests.swift                   
 ```
 android/security-lib/src/main/kotlin/com/security/lib/modules/SensorIntegrityModule.kt   [modify]
 android/security-lib/src/main/kotlin/com/security/lib/SecurityEvaluator.kt               [modify — implement startCaptureWindow/stopCaptureWindow]
-ios/SecurityLib/Sources/Swift/Modules/SensorIntegrityModule.swift                         [modify]
-ios/SecurityLib/Sources/Swift/SecurityEvaluator.swift                                     [modify]
+ios/Sentinel/Sources/Swift/Modules/SensorIntegrityModule.swift                         [modify]
+ios/Sentinel/Sources/Swift/SecurityEvaluator.swift                                     [modify]
 android/.../SecurityEvaluatorTest.kt                                                       [modify]
-ios/SecurityLibTests/SecurityEvaluatorTests.swift                                          [modify]
+ios/SentinelTests/SecurityEvaluatorTests.swift                                          [modify]
 ```
 
 ### Implementation steps
@@ -113,7 +113,7 @@ ios/SecurityLibTests/SecurityEvaluatorTests.swift                               
 
 ```
 android/security-lib/src/main/kotlin/com/security/lib/modules/SensorIntegrityModule.kt   [modify — add correlation logic]
-ios/SecurityLib/Sources/Swift/Modules/SensorIntegrityModule.swift                         [modify]
+ios/Sentinel/Sources/Swift/Modules/SensorIntegrityModule.swift                         [modify]
 ```
 
 ### Sub-tasks
@@ -238,9 +238,9 @@ android/.../modules/PlatformAttestationModuleTest.kt                            
 ### Files to create / modify
 
 ```
-ios/SecurityLib/Sources/Swift/Modules/PlatformAttestationModule.swift   [new]
-ios/SecurityLib/Sources/Swift/SecurityEvaluator.swift                   [modify — register attestation module]
-ios/SecurityLibTests/Modules/PlatformAttestationModuleTests.swift       [new]
+ios/Sentinel/Sources/Swift/Modules/PlatformAttestationModule.swift   [new]
+ios/Sentinel/Sources/Swift/SecurityEvaluator.swift                   [modify — register attestation module]
+ios/SentinelTests/Modules/PlatformAttestationModuleTests.swift       [new]
 ```
 
 ### Implementation steps
@@ -249,7 +249,7 @@ ios/SecurityLibTests/Modules/PlatformAttestationModuleTests.swift       [new]
    - `isEnabled = config.enableAttestation`
    - `check()`:
      - `DCAppAttestService.shared.isSupported` → if false, return `emptySet()`
-     - Key management: read stored key ID from Keychain (`kSecAttrAccount: "SecurityLibAttestKeyId"`); if absent, call `DCAppAttestService.shared.generateKey()` and store in Keychain
+     - Key management: read stored key ID from Keychain (`kSecAttrAccount: "SentinelAttestKeyId"`); if absent, call `DCAppAttestService.shared.generateKey()` and store in Keychain
      - Hash the nonce: `SHA256(config.attestationNonce!)` → `clientDataHash: Data`
      - `DCAppAttestService.shared.attestKey(keyId, clientDataHash:)` → returns `Data` (attestation object)
      - Return the attestation object to `PolicyEvaluator` via the aggregation result; `PolicyEvaluator` sets `SecurityReport.attestationToken`
@@ -269,9 +269,9 @@ ios/SecurityLibTests/Modules/PlatformAttestationModuleTests.swift       [new]
 
 ```
 android/security-lib/src/main/kotlin/com/security/lib/aggregation/PolicyEvaluator.kt   [modify]
-ios/SecurityLib/Sources/Swift/Aggregation/PolicyEvaluator.swift                         [modify]
+ios/Sentinel/Sources/Swift/Aggregation/PolicyEvaluator.swift                         [modify]
 android/.../aggregation/PolicyEvaluatorTest.kt                                          [new]
-ios/SecurityLibTests/Aggregation/PolicyEvaluatorTests.swift                             [new]
+ios/SentinelTests/Aggregation/PolicyEvaluatorTests.swift                             [new]
 ```
 
 ### Implementation steps
@@ -298,7 +298,7 @@ Most of this story was already implemented in S-037. Verify and complete:
 
 ```
 android/security-lib/src/main/kotlin/com/security/lib/SecurityPolicy.kt   [verify]
-ios/SecurityLib/Sources/Swift/SecurityPolicy.swift                          [verify]
+ios/Sentinel/Sources/Swift/SecurityPolicy.swift                          [verify]
 android/.../SecurityPolicyTest.kt                                           [new]
 ```
 

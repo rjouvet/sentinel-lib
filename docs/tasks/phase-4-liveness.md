@@ -19,9 +19,9 @@
 
 ```
 android/security-lib/src/main/kotlin/com/security/lib/modules/CameraIntegrityModule.kt   [modify]
-ios/SecurityLib/Sources/Swift/Modules/CameraIntegrityModule.swift                         [modify]
+ios/Sentinel/Sources/Swift/Modules/CameraIntegrityModule.swift                         [modify]
 android/.../modules/CameraIntegrityModuleTest.kt                                          [modify]
-ios/SecurityLibTests/Modules/CameraIntegrityModuleTests.swift                             [modify]
+ios/SentinelTests/Modules/CameraIntegrityModuleTests.swift                             [modify]
 ```
 
 ### Implementation steps
@@ -107,11 +107,11 @@ android/.../liveness/FaceCropPreprocessorTest.kt                                
 ### Files to create / modify
 
 ```
-ios/SecurityLib/Sources/Swift/Modules/LivenessModule.swift                             [new]
-ios/SecurityLib/Sources/Swift/Liveness/LivenessInferenceEngine.swift                  [new — sub-task A]
-ios/SecurityLib/Sources/Swift/Liveness/FaceCropPreprocessor.swift                     [new — sub-task B]
-ios/SecurityLib/Sources/Swift/SecurityEvaluator.swift                                 [modify]
-ios/SecurityLibTests/Modules/LivenessModuleTests.swift                                [new]
+ios/Sentinel/Sources/Swift/Modules/LivenessModule.swift                             [new]
+ios/Sentinel/Sources/Swift/Liveness/LivenessInferenceEngine.swift                  [new — sub-task A]
+ios/Sentinel/Sources/Swift/Liveness/FaceCropPreprocessor.swift                     [new — sub-task B]
+ios/Sentinel/Sources/Swift/SecurityEvaluator.swift                                 [modify]
+ios/SentinelTests/Modules/LivenessModuleTests.swift                                [new]
 ```
 
 ### Sub-task A — CoreML inference pipeline
@@ -153,10 +153,10 @@ ios/SecurityLibTests/Modules/LivenessModuleTests.swift                          
 android/security-lib/src/main/kotlin/com/security/lib/liveness/LivenessChallenge.kt          [new]
 android/security-lib/src/main/kotlin/com/security/lib/liveness/ChallengeResult.kt            [new — sealed class]
 android/security-lib/src/main/kotlin/com/security/lib/SecurityEvaluator.kt                   [modify — add startLivenessChallenge()]
-ios/SecurityLib/Sources/Swift/Liveness/LivenessChallenge.swift                               [new]
-ios/SecurityLib/Sources/Swift/Liveness/ChallengeResult.swift                                 [new — enum]
-ios/SecurityLib/Sources/Swift/SecurityEvaluating.swift                                        [modify — add startLivenessChallenge() to protocol]
-ios/SecurityLib/Sources/Swift/SecurityEvaluator.swift                                         [modify]
+ios/Sentinel/Sources/Swift/Liveness/LivenessChallenge.swift                               [new]
+ios/Sentinel/Sources/Swift/Liveness/ChallengeResult.swift                                 [new — enum]
+ios/Sentinel/Sources/Swift/SecurityEvaluating.swift                                        [modify — add startLivenessChallenge() to protocol]
+ios/Sentinel/Sources/Swift/SecurityEvaluator.swift                                         [modify]
 android/.../liveness/LivenessChallengeTest.kt                                                 [new]
 ```
 

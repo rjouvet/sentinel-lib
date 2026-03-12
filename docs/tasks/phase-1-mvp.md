@@ -18,8 +18,8 @@
 android/security-lib/src/main/kotlin/com/security/lib/aggregation/ScoreEngine.kt    [modify]
 android/security-lib/src/main/kotlin/com/security/lib/aggregation/PolicyEvaluator.kt [modify]
 android/.../aggregation/ScoreEngineTest.kt                                            [modify]
-ios/SecurityLib/Sources/Swift/Aggregation/ScoreEngine.swift                           [modify]
-ios/SecurityLib/Sources/Swift/Aggregation/PolicyEvaluator.swift                       [modify]
+ios/Sentinel/Sources/Swift/Aggregation/ScoreEngine.swift                           [modify]
+ios/Sentinel/Sources/Swift/Aggregation/PolicyEvaluator.swift                       [modify]
 ```
 
 ### Implementation steps
@@ -71,7 +71,7 @@ android/.../modules/DeviceIntegrityModuleTest.kt                                
        external fun checkDebugger(): Int
        external fun checkBootloaderState(): String
        // ... one function per native check category
-       init { System.loadLibrary("security_check") }
+       init { System.loadLibrary("sentinel") }
    }
    ```
 
@@ -102,11 +102,11 @@ On a rooted device with Magisk: `DEVICE_ROOTED` present, `RiskLevel` ≥ HIGH. O
 ### Files to create / modify
 
 ```
-ios/SecurityLib/Sources/ObjC/iOSBridge.h                                           [new]
-ios/SecurityLib/Sources/ObjC/iOSBridge.m                                           [new — C implementations]
-ios/SecurityLib/Sources/Swift/Modules/DeviceIntegrityModule.swift                  [new]
-ios/SecurityLib/Sources/Swift/SecurityEvaluator.swift                              [modify — register module]
-ios/SecurityLibTests/Modules/DeviceIntegrityModuleTests.swift                      [new]
+ios/Sentinel/Sources/ObjC/iOSBridge.h                                           [new]
+ios/Sentinel/Sources/ObjC/iOSBridge.m                                           [new — C implementations]
+ios/Sentinel/Sources/Swift/Modules/DeviceIntegrityModule.swift                  [new]
+ios/Sentinel/Sources/Swift/SecurityEvaluator.swift                              [modify — register module]
+ios/SentinelTests/Modules/DeviceIntegrityModuleTests.swift                      [new]
 ```
 
 ### Implementation steps
@@ -162,8 +162,8 @@ android/.../modules/DeviceIntegrityModuleTest.kt                                
 ### Files to modify
 
 ```
-ios/SecurityLib/Sources/ObjC/iOSBridge.m                                             [modify — add simulator check]
-ios/SecurityLib/Sources/Swift/Modules/DeviceIntegrityModule.swift                    [modify]
+ios/Sentinel/Sources/ObjC/iOSBridge.m                                             [modify — add simulator check]
+ios/Sentinel/Sources/Swift/Modules/DeviceIntegrityModule.swift                    [modify]
 ```
 
 ### Implementation steps
@@ -187,8 +187,8 @@ ios/SecurityLib/Sources/Swift/Modules/DeviceIntegrityModule.swift               
 ```
 android/security-lib/src/main/cpp/native_checker.cpp                                    [modify — implement checkFrida()]
 android/security-lib/src/main/kotlin/com/security/lib/modules/DeviceIntegrityModule.kt  [modify]
-ios/SecurityLib/Sources/ObjC/iOSBridge.m                                                [modify — implement sec_check_frida()]
-ios/SecurityLib/Sources/Swift/Modules/DeviceIntegrityModule.swift                       [modify]
+ios/Sentinel/Sources/ObjC/iOSBridge.m                                                [modify — implement sec_check_frida()]
+ios/Sentinel/Sources/Swift/Modules/DeviceIntegrityModule.swift                       [modify]
 ```
 
 ### Implementation steps
@@ -241,8 +241,8 @@ android/security-lib/src/main/kotlin/com/security/lib/modules/DeviceIntegrityMod
 ### Files to modify
 
 ```
-ios/SecurityLib/Sources/ObjC/iOSBridge.m                                             [modify — extend dyld scan]
-ios/SecurityLib/Sources/Swift/Modules/DeviceIntegrityModule.swift                    [modify]
+ios/Sentinel/Sources/ObjC/iOSBridge.m                                             [modify — extend dyld scan]
+ios/Sentinel/Sources/Swift/Modules/DeviceIntegrityModule.swift                    [modify]
 ```
 
 ### Implementation steps
@@ -263,9 +263,9 @@ ios/SecurityLib/Sources/Swift/Modules/DeviceIntegrityModule.swift               
 
 ```
 android/security-lib/src/main/cpp/native_checker.cpp                                    [modify — implement checkDebugger()]
-ios/SecurityLib/Sources/ObjC/iOSBridge.m                                                [modify — implement sec_check_debugger()]
+ios/Sentinel/Sources/ObjC/iOSBridge.m                                                [modify — implement sec_check_debugger()]
 android/security-lib/src/main/kotlin/com/security/lib/modules/DeviceIntegrityModule.kt  [modify]
-ios/SecurityLib/Sources/Swift/Modules/DeviceIntegrityModule.swift                       [modify]
+ios/Sentinel/Sources/Swift/Modules/DeviceIntegrityModule.swift                       [modify]
 ```
 
 ### Implementation steps
@@ -319,8 +319,8 @@ android/.../modules/DeviceIntegrityModuleTest.kt                                
 ### Files to modify
 
 ```
-ios/SecurityLib/Sources/Swift/Modules/DeviceIntegrityModule.swift   [modify]
-ios/SecurityLibTests/Modules/DeviceIntegrityModuleTests.swift        [modify]
+ios/Sentinel/Sources/Swift/Modules/DeviceIntegrityModule.swift   [modify]
+ios/SentinelTests/Modules/DeviceIntegrityModuleTests.swift        [modify]
 ```
 
 ### Implementation steps

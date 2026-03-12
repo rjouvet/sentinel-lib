@@ -796,15 +796,15 @@ Layer 4: Platform attestation (Play Integrity / App Attest — server-verified)
 
 ```proguard
 # Keep the full public API surface
--keep public class com.security.lib.SecurityEvaluator { *; }
--keep public interface com.security.lib.SecurityEvaluatorContract { *; }
--keep public class com.security.lib.UISecurityHelper { *; }
--keep public class com.security.lib.NetworkSecurityHelper { *; }
--keep public class com.security.lib.SecurityConfig { *; }
--keep public class com.security.lib.SecurityPolicy { *; }
--keep public class com.security.lib.SecurityReport { *; }
--keep public enum com.security.lib.SecurityFlag { *; }
--keep public enum com.security.lib.RiskLevel { *; }
+-keep public class io.idnow.sentinel.SecurityEvaluator { *; }
+-keep public interface io.idnow.sentinel.SecurityEvaluatorContract { *; }
+-keep public class io.idnow.sentinel.UISecurityHelper { *; }
+-keep public class io.idnow.sentinel.NetworkSecurityHelper { *; }
+-keep public class io.idnow.sentinel.SecurityConfig { *; }
+-keep public class io.idnow.sentinel.SecurityPolicy { *; }
+-keep public class io.idnow.sentinel.SecurityReport { *; }
+-keep public enum io.idnow.sentinel.SecurityFlag { *; }
+-keep public enum io.idnow.sentinel.RiskLevel { *; }
 # Do NOT keep internal implementation classes — they are intentionally obfuscated
 ```
 
@@ -828,11 +828,11 @@ security-lib/
 │   │   └── build.gradle.kts
 │   └── sample-app/                 # Integration test harness
 ├── ios/
-│   ├── SecurityLib/                # iOS framework target
+│   ├── Sentinel/                # iOS framework target
 │   │   ├── Sources/
 │   │   │   ├── Swift/              # Swift public API + modules
 │   │   │   └── ObjC/              # C bridging for ptrace/sysctl
-│   │   └── SecurityLib.xcodeproj
+│   │   └── Sentinel.xcodeproj
 │   └── SampleApp/                  # Integration test harness
 ├── shared/
 │   └── test-vectors/               # Shared test inputs (emulator flags, expected scores)
@@ -931,7 +931,7 @@ internal suspend fun runModule(module: SecurityModule): Set<SecurityFlag> {
 | Context | Policy |
 |---------|--------|
 | Release build | No logs emitted. All `Log.d`/`NSLog` calls stripped by `BuildConfig.DEBUG` / `#if DEBUG` |
-| Debug build | Module-level debug logs with tag `SecurityLib/[ModuleId]` |
+| Debug build | Module-level debug logs with tag `Sentinel/[ModuleId]` |
 | Error logging (debug) | Caught exceptions logged with full stack trace |
 | Crash reporting integration | None — the library does not integrate with Crashlytics, Sentry, etc. |
 

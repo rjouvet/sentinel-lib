@@ -37,9 +37,9 @@ android/.../modules/CameraIntegrityModuleTest.kt                                
 ### Files to create / modify
 
 ```
-ios/SecurityLib/Sources/Swift/Modules/CameraIntegrityModule.swift      [new]
-ios/SecurityLib/Sources/Swift/SecurityEvaluator.swift                  [modify — register module + expose evaluateCamera(_:)]
-ios/SecurityLibTests/Modules/CameraIntegrityModuleTests.swift          [new]
+ios/Sentinel/Sources/Swift/Modules/CameraIntegrityModule.swift      [new]
+ios/Sentinel/Sources/Swift/SecurityEvaluator.swift                  [modify — register module + expose evaluateCamera(_:)]
+ios/SentinelTests/Modules/CameraIntegrityModuleTests.swift          [new]
 ```
 
 ### Implementation steps
@@ -112,10 +112,10 @@ android/.../modules/CameraIntegrityModuleTest.kt                                
 ```
 android/security-lib/src/main/kotlin/com/security/lib/modules/NetworkIntegrityModule.kt   [new]
 android/security-lib/src/main/kotlin/com/security/lib/SecurityEvaluator.kt                [modify — register module]
-ios/SecurityLib/Sources/Swift/Modules/NetworkIntegrityModule.swift                         [new]
-ios/SecurityLib/Sources/Swift/SecurityEvaluator.swift                                      [modify — register module]
+ios/Sentinel/Sources/Swift/Modules/NetworkIntegrityModule.swift                         [new]
+ios/Sentinel/Sources/Swift/SecurityEvaluator.swift                                      [modify — register module]
 android/.../modules/NetworkIntegrityModuleTest.kt                                          [new]
-ios/SecurityLibTests/Modules/NetworkIntegrityModuleTests.swift                             [new]
+ios/SentinelTests/Modules/NetworkIntegrityModuleTests.swift                             [new]
 ```
 
 ### Implementation steps
@@ -140,7 +140,7 @@ ios/SecurityLibTests/Modules/NetworkIntegrityModuleTests.swift                  
 
 ```
 android/security-lib/src/main/kotlin/com/security/lib/modules/NetworkIntegrityModule.kt   [modify]
-ios/SecurityLib/Sources/Swift/Modules/NetworkIntegrityModule.swift                         [modify]
+ios/Sentinel/Sources/Swift/Modules/NetworkIntegrityModule.swift                         [modify]
 ```
 
 ### Implementation steps
@@ -183,8 +183,8 @@ android/.../modules/NetworkIntegrityModuleTest.kt                               
 ```
 android/security-lib/src/main/kotlin/com/security/lib/NetworkSecurityHelper.kt   [modify — implement createPinnedOkHttpClient()]
 android/security-lib/src/main/cpp/native_checker.cpp                              [modify — store pin hashes as byte arrays]
-ios/SecurityLib/Sources/Swift/NetworkSecurityHelper.swift                          [modify — implement createPinnedURLSession()]
-ios/SecurityLib/Sources/ObjC/iOSBridge.m                                          [modify — expose pin hash retrieval C function]
+ios/Sentinel/Sources/Swift/NetworkSecurityHelper.swift                          [modify — implement createPinnedURLSession()]
+ios/Sentinel/Sources/ObjC/iOSBridge.m                                          [modify — expose pin hash retrieval C function]
 android/.../NetworkSecurityHelperTest.kt                                           [new]
 ```
 
@@ -236,11 +236,11 @@ android/.../UISecurityHelperTest.kt                                           [n
 ### Files to create / modify
 
 ```
-ios/SecurityLib/Sources/Swift/Modules/ScreenIntegrityModule.swift          [new]
-ios/SecurityLib/Sources/Swift/UISecurityHelper.swift                        [modify — implement startCaptureObserver()]
-ios/SecurityLib/Sources/Swift/SecurityEvaluator.swift                       [modify — register module]
-ios/SecurityLibTests/Modules/ScreenIntegrityModuleTests.swift               [new]
-ios/SecurityLibTests/UISecurityHelperTests.swift                             [new]
+ios/Sentinel/Sources/Swift/Modules/ScreenIntegrityModule.swift          [new]
+ios/Sentinel/Sources/Swift/UISecurityHelper.swift                        [modify — implement startCaptureObserver()]
+ios/Sentinel/Sources/Swift/SecurityEvaluator.swift                       [modify — register module]
+ios/SentinelTests/Modules/ScreenIntegrityModuleTests.swift               [new]
+ios/SentinelTests/UISecurityHelperTests.swift                             [new]
 ```
 
 ### Implementation steps
