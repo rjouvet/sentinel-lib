@@ -1,27 +1,23 @@
 package io.idnow.sentinel
 
 import android.content.Context
+import io.idnow.sentinel.aggregation.PolicyEvaluator
+import io.idnow.sentinel.aggregation.SignalAggregator
+import io.idnow.sentinel.modules.SecurityModule
 
-/**
- * Concrete implementation of [SecurityEvaluatorContract].
- * Always stores [applicationContext] to prevent Activity memory leaks.
- */
 class SecurityEvaluator(
     context: Context,
-    private val config: SecurityConfig = SecurityConfig()
+    private val config: SecurityConfig = SecurityConfig(),
+    private val policy: SecurityPolicy = SecurityPolicy()
 ) : SecurityEvaluatorContract {
 
-    // Always hold applicationContext — never the Activity context.
     private val context: Context = context.applicationContext
 
     override suspend fun evaluate(): SecurityReport {
-        // Stub — aggregation engine wired in S-003
-        return SecurityReport(
-            level = RiskLevel.LOW,
-            score = 0,
-            flags = emptySet(),
-            timestampMs = System.currentTimeMillis()
-        )
+        val modules: List<SecurityModule> = buildModuleList()
+        val aggregator = SignalAggregator(modules)
+        val rawFlags = aggregator.aggregate()
+        return PolicyEvaluator.evaluate(rawFlags, policy)
     }
 
     override fun evaluateCamera(cameraId: String): Set<SecurityFlag> {
@@ -36,5 +32,10 @@ class SecurityEvaluator(
     override fun stopCaptureWindow(): Set<SecurityFlag> {
         // Stub — SensorIntegrityModule capture window wired in S-030
         return emptySet()
+    }
+
+    private fun buildModuleList(): List<SecurityModule> {
+        // Modules registered here story by story (S-006 onwards)
+        return emptyList()
     }
 }

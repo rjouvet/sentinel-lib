@@ -1,23 +1,23 @@
 import AVFoundation
 import Foundation
 
-/// Concrete implementation of SecurityEvaluating.
 public final class SecurityEvaluator: SecurityEvaluating {
     private let config: SecurityConfig
+    private let policy: SecurityPolicy
 
-    public init(config: SecurityConfig = SecurityConfig()) {
+    public init(
+        config: SecurityConfig = SecurityConfig(),
+        policy: SecurityPolicy = SecurityPolicy()
+    ) {
         self.config = config
+        self.policy = policy
     }
 
     public func evaluate() async -> SecurityReport {
-        // Stub — aggregation engine wired in S-003
-        return SecurityReport(
-            level: .low,
-            score: 0,
-            flags: [],
-            attestationToken: nil,
-            timestamp: Date()
-        )
+        let modules: [any SecurityModule] = buildModuleList()
+        let aggregator = SignalAggregator(modules: modules)
+        let rawFlags = await aggregator.aggregate()
+        return PolicyEvaluator.evaluate(rawFlags: rawFlags, policy: policy)
     }
 
     public func evaluateCamera(_ device: AVCaptureDevice) -> Set<SecurityFlag> {
@@ -31,6 +31,11 @@ public final class SecurityEvaluator: SecurityEvaluating {
 
     public func stopCaptureWindow() -> Set<SecurityFlag> {
         // Stub — SensorIntegrityModule capture window wired in S-030
+        return []
+    }
+
+    private func buildModuleList() -> [any SecurityModule] {
+        // Modules registered here story by story (S-007 onwards)
         return []
     }
 }
