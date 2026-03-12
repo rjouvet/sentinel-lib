@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Read",
+      "Write",
+      "Edit",
+      "MultiEdit",
+      "Bash(git *)",
+      "Bash(npm *)",
+      "Bash(npx *)",
+      "Bash(yarn *)",
+      "Bash(gradle *)",
+      "Bash(./gradlew *)",
+      "Bash(flutter *)",
+      "Bash(cat *)",
+      "Bash(ls *)",
+      "Bash(find *)",
+      "Bash(grep *)",
+      "Bash(head *)",
+      "Bash(tail *)",
+      "Bash(mkdir *)",
+      "Bash(cp *)",
+      "Bash(mv *)"
+    ],
+    "deny": [
+      "Bash(rm -rf /)",
+      "Bash(sudo *)",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Bash(chmod 777 *)"
+    ]
+  },
+  "env": {
+    "CLAUDE_CODE_USE_BEDROCK": "1",
+    "AWS_REGION": "eu-west-3",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "eu.anthropic.claude-opus-4-6-v1",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "eu.anthropic.claude-sonnet-4-6",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "eu.anthropic.claude-haiku-4-5-20251001-v1:0"
+  },
+  "agentTeam": {
+    "agents": [
+      {
+        "slug": "analyst",
+        "name": "Analyst",
+        "description": "Discovery & elicitation. Transforms ideas into structured Project Briefs.",
+        "model": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt": "See .claude/agents/analyst.md"
+      },
+      {
+        "slug": "pm",
+        "name": "Product Manager",
+        "description": "Takes Project Brief, produces PRD with epics, stories, acceptance criteria.",
+        "model": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt": "See .claude/agents/pm.md"
+      },
+      {
+        "slug": "architect",
+        "name": "Architect",
+        "description": "Designs system architecture, data models, API contracts from PRD.",
+        "model": "eu.anthropic.claude-opus-4-6-v1",
+        "prompt": "See .claude/agents/architect.md"
+      },
+      {
+        "slug": "coder",
+        "name": "Coder",
+        "description": "Implements stories with production-quality code and tests.",
+        "model": "eu.anthropic.claude-sonnet-4-6",
+        "prompt": "See .claude/agents/coder.md"
+      },
+      {
+        "slug": "reviewer",
+        "name": "Reviewer",
+        "description": "Code review + QA validation against acceptance criteria.",
+        "model": "eu.anthropic.claude-sonnet-4-6",
+        "prompt": "See .claude/agents/reviewer.md"
+      },
+      {
+        "slug": "documenter",
+        "name": "Documenter",
+        "description": "Generates/maintains README, API docs, ADRs, changelogs.",
+        "model": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt": "See .claude/agents/documenter.md"
+      }
+    ]
+  }
+}
