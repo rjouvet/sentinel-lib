@@ -3,10 +3,12 @@ package io.idnow.sentinel.modules
 import io.idnow.sentinel.SecurityConfig
 import io.idnow.sentinel.SecurityFlag
 import io.idnow.sentinel.bridge.AndroidBridge
+import io.idnow.sentinel.bridge.NativeBridge
 
 internal class DeviceIntegrityModule(
     private val config: SecurityConfig,
-    private val context: android.content.Context
+    private val context: android.content.Context,
+    private val bridge: NativeBridge = AndroidBridge
 ) : SecurityModule {
 
     override val moduleId = "device_integrity"
@@ -18,7 +20,7 @@ internal class DeviceIntegrityModule(
         val flags = mutableSetOf<SecurityFlag>()
 
         if (config.enableRootCheck) {
-            val rootResult = AndroidBridge.checkRoot()
+            val rootResult = bridge.checkRoot()
             if (rootResult != 0) flags.add(SecurityFlag.DEVICE_ROOTED)
         }
 
@@ -26,20 +28,20 @@ internal class DeviceIntegrityModule(
             // Kotlin Build property checks (these are harder to hook than native JNI calls
             // for Build properties, but native QEMU file check provides the stronger signal)
             val buildEmulator = isBuildEmulator()
-            val nativeEmulator = AndroidBridge.checkEmulator() != 0
+            val nativeEmulator = bridge.checkEmulator() != 0
             if (buildEmulator || nativeEmulator) flags.add(SecurityFlag.DEVICE_EMULATOR)
         }
 
-        val fridaResult = AndroidBridge.checkFrida()
+        val fridaResult = bridge.checkFrida()
         if (fridaResult != 0) flags.add(SecurityFlag.FRIDA_DETECTED)
 
         // Kotlin-layer Xposed check (ART classloader scan)
         val xposedKotlin = detectXposedKotlin()
         // Native /proc/maps scan
-        val xposedNative = AndroidBridge.checkXposed() != 0
+        val xposedNative = bridge.checkXposed() != 0
         if (xposedKotlin || xposedNative) flags.add(SecurityFlag.XPOSED_DETECTED)
 
-        val debuggerResult = AndroidBridge.checkDebugger()
+        val debuggerResult = bridge.checkDebugger()
         if (debuggerResult != 0) flags.add(SecurityFlag.DEBUGGER_ATTACHED)
 
         // USB / wireless ADB debugging (S-032)
@@ -53,7 +55,7 @@ internal class DeviceIntegrityModule(
         }
 
         // Bootloader unlock detection (S-034)
-        val bootState = AndroidBridge.checkBootloaderState()
+        val bootState = bridge.checkBootloaderState()
         if (bootState != "green") {
             flags.add(SecurityFlag.BOOTLOADER_UNLOCKED)
         }
@@ -89,7 +91,7 @@ internal class DeviceIntegrityModule(
             val md = java.security.MessageDigest.getInstance("SHA-256")
             signatures.any { sig ->
                 val hash = md.digest(sig.toByteArray())
-                val encoded = android.util.Base64.encodeToString(hash, android.util.Base64.NO_WRAP)
+                val encoded = java.util.Base64.getEncoder().encodeToString(hash)
                 encoded == expectedSha256
             }
         } catch (e: Exception) {
@@ -125,15 +127,15 @@ internal class DeviceIntegrityModule(
     }
 
     private fun isDevelopmentBuild(): Boolean {
-        return android.os.Build.TYPE == "userdebug" || android.os.Build.TYPE == "eng"
+        return android.os.Build.TYPE == "userdebug" || android.os.Build.TYPE == "eng"  // null-safe via Kotlin ==
     }
 
     private fun isBuildEmulator(): Boolean {
-        val fingerprint = android.os.Build.FINGERPRINT.lowercase()
-        val model = android.os.Build.MODEL.lowercase()
-        val manufacturer = android.os.Build.MANUFACTURER.lowercase()
-        val hardware = android.os.Build.HARDWARE.lowercase()
-        val product = android.os.Build.PRODUCT.lowercase()
+        val fingerprint = android.os.Build.FINGERPRINT?.lowercase() ?: ""
+        val model = android.os.Build.MODEL?.lowercase() ?: ""
+        val manufacturer = android.os.Build.MANUFACTURER?.lowercase() ?: ""
+        val hardware = android.os.Build.HARDWARE?.lowercase() ?: ""
+        val product = android.os.Build.PRODUCT?.lowercase() ?: ""
 
         return fingerprint.contains("generic") ||
             fingerprint.contains("unknown") ||

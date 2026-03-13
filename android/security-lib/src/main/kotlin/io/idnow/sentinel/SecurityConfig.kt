@@ -15,6 +15,7 @@ data class SecurityConfig(
     val enableAttestation: Boolean = false,
     val expectedSignatureSha256: String? = null,
     val pinnedCertificates: List<String> = emptyList(),
+    val pinnedHostname: String = "*.idnow.io",
     val attestationNonce: String? = null,
     val enableLiveness: Boolean = false,
     val livenessModelPath: String? = null,

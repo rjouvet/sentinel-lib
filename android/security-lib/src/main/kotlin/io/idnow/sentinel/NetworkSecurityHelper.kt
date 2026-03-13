@@ -16,8 +16,8 @@ class NetworkSecurityHelper(private val config: SecurityConfig) {
      * Each entry in [SecurityConfig.pinnedCertificates] must be a SHA-256 base64
      * hash as returned by `openssl x509 -pubkey | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | base64`.
      *
-     * Pins are applied to all hostnames (`**` wildcard). Integrators should
-     * supply at least 2 pins (leaf + backup) to allow certificate rotation.
+     * Pins are applied to [SecurityConfig.pinnedHostname] (default `*.idnow.io`).
+     * Integrators should supply at least 2 pins (leaf + backup) to allow certificate rotation.
      */
     fun createPinnedOkHttpClient(): OkHttpClient {
         if (config.pinnedCertificates.isEmpty()) {
@@ -26,7 +26,7 @@ class NetworkSecurityHelper(private val config: SecurityConfig) {
 
         val pinner = CertificatePinner.Builder().apply {
             config.pinnedCertificates.forEach { hash ->
-                add("**", "sha256/$hash")
+                add(config.pinnedHostname, "sha256/$hash")
             }
         }.build()
 

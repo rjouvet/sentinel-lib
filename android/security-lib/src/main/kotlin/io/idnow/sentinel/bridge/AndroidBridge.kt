@@ -4,15 +4,20 @@ package io.idnow.sentinel.bridge
  * JNI bridge to the native sentinel library.
  * Internal only — not part of the public API.
  */
-internal object AndroidBridge {
-    external fun checkRoot(): Int
-    external fun checkFrida(): Int
-    external fun checkDebugger(): Int
-    external fun checkEmulator(): Int
-    external fun checkXposed(): Int
-    external fun checkBootloaderState(): String
+internal object AndroidBridge : NativeBridge {
+    external override fun checkRoot(): Int
+    external override fun checkFrida(): Int
+    external override fun checkDebugger(): Int
+    external override fun checkEmulator(): Int
+    external override fun checkXposed(): Int
+    external override fun checkBootloaderState(): String
 
     init {
-        System.loadLibrary("sentinel")
+        try {
+            System.loadLibrary("sentinel")
+        } catch (_: UnsatisfiedLinkError) {
+            // Native library not available in JVM unit-test environments.
+            // Callers should inject a NativeBridge mock rather than using this object directly.
+        }
     }
 }
