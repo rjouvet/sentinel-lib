@@ -8,9 +8,13 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
 import io.idnow.sentinel.SecurityConfig
 import io.idnow.sentinel.SecurityEvaluator
 import io.idnow.sentinel.SecurityFlag
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class CameraViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -28,9 +32,12 @@ class CameraViewModel(application: Application) : AndroidViewModel(application) 
         private set
 
     fun evaluate(cameraId: String) {
-        evaluating = cameraId
-        val evaluator = SecurityEvaluator(getApplication(), SecurityConfig(enableCameraCheck = true))
-        results[cameraId] = evaluator.evaluateCamera(cameraId)
-        evaluating = null
+        viewModelScope.launch {
+            evaluating = cameraId
+            val evaluator = SecurityEvaluator(getApplication(), SecurityConfig(enableCameraCheck = true))
+            val flags = withContext(Dispatchers.IO) { evaluator.evaluateCamera(cameraId) }
+            results[cameraId] = flags
+            evaluating = null
+        }
     }
 }

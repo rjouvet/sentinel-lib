@@ -29,7 +29,7 @@ fun CameraScreen(vm: CameraViewModel = viewModel()) {
             item { Text("No cameras found.", style = MaterialTheme.typography.bodyMedium) }
         }
 
-        items(vm.cameraIds) { cameraId ->
+        items(vm.cameraIds, key = { it }) { cameraId ->
             val flags = vm.results[cameraId]
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

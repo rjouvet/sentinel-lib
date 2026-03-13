@@ -50,7 +50,12 @@ class CaptureViewModel(application: Application) : AndroidViewModel(application)
     }
 
     override fun onCleared() {
-        super.onCleared()
+        if (captureState == CaptureState.CAPTURING) {
+            timerJob?.cancel()
+            timerJob = null
+            evaluator.stopCaptureWindow()
+        }
         evaluator.release()
+        super.onCleared()
     }
 }

@@ -82,7 +82,7 @@ fun ReportScreen(report: SecurityReport?) {
             )
         }
 
-        items(report.flags.toList()) { flag ->
+        items(report.flags.toList(), key = { it.name }) { flag ->
             FlagRow(flag.name)
         }
     }
