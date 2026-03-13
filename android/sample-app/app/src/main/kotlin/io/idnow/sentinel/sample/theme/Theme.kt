@@ -1,18 +1,29 @@
 package io.idnow.sentinel.sample.theme
 
+import android.os.Build
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import io.idnow.sentinel.RiskLevel
 
 @Composable
 fun SentinelSampleTheme(content: @Composable () -> Unit) {
-    MaterialTheme(
-        colorScheme = lightColorScheme(),
-        content = content
-    )
+    val darkTheme = isSystemInDarkTheme()
+    val colorScheme = when {
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+            val context = LocalContext.current
+            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        }
+        darkTheme -> darkColorScheme()
+        else      -> lightColorScheme()
+    }
+    MaterialTheme(colorScheme = colorScheme, content = content)
 }
 
 /**
@@ -21,10 +32,10 @@ fun SentinelSampleTheme(content: @Composable () -> Unit) {
  */
 @Composable
 fun riskLevelColor(level: RiskLevel): Color = when (level) {
-    RiskLevel.LOW -> Color(0xFF4CAF50)
-    RiskLevel.MEDIUM -> Color(0xFFFF9800)
-    RiskLevel.HIGH -> MaterialTheme.colorScheme.error
-    RiskLevel.CRITICAL -> Color(0xFFB71C1C)
+    RiskLevel.LOW      -> MaterialTheme.colorScheme.primary
+    RiskLevel.MEDIUM   -> MaterialTheme.colorScheme.tertiary
+    RiskLevel.HIGH     -> MaterialTheme.colorScheme.error
+    RiskLevel.CRITICAL -> MaterialTheme.colorScheme.error
 }
 
 /** One-line description for each SecurityFlag shown in the Report screen. */

@@ -49,6 +49,39 @@ fun PolicyScreen(lastReport: SecurityReport?, vm: PolicyViewModel = viewModel())
             }
         }
 
+        // Custom weights stepper
+        item { Text("Custom Weights (0–40)", style = MaterialTheme.typography.titleSmall) }
+
+        items(vm.defaultWeights.entries.toList()) { (flag, defaultWeight) ->
+            val currentWeight = vm.customWeights[flag] ?: defaultWeight
+            Row(
+                Modifier.fillMaxWidth().padding(vertical = 2.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    flag.name,
+                    Modifier.weight(1f),
+                    fontFamily = FontFamily.Monospace,
+                    style = MaterialTheme.typography.bodySmall
+                )
+                IconButton(
+                    onClick = { vm.customWeights[flag] = maxOf(0, currentWeight - 5) },
+                    modifier = Modifier.size(32.dp)
+                ) { Text("−") }
+                Text(
+                    "$currentWeight",
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontFamily = FontFamily.Monospace,
+                    modifier = Modifier.width(32.dp),
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                )
+                IconButton(
+                    onClick = { vm.customWeights[flag] = minOf(40, currentWeight + 5) },
+                    modifier = Modifier.size(32.dp)
+                ) { Text("+") }
+            }
+        }
+
         // Apply button
         item {
             HorizontalDivider()
