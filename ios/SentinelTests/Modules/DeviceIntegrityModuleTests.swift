@@ -7,20 +7,24 @@ import XCTest
 internal protocol DeviceBridging {
     func checkJailbreak() -> Int32
     func checkSimulator() -> Int32
+    func checkFrida() -> Int32
 }
 
 /// Production implementation calling through to real C functions.
 internal struct RealDeviceBridge: DeviceBridging {
     func checkJailbreak() -> Int32 { Int32(sec_check_jailbreak()) }
     func checkSimulator() -> Int32 { Int32(sec_check_simulator()) }
+    func checkFrida() -> Int32 { Int32(sec_check_frida()) }
 }
 
 /// Test double — returns configurable values without calling native code.
 internal struct MockDeviceBridge: DeviceBridging {
     var jailbreakResult: Int32 = 0
     var simulatorResult: Int32 = 0
+    var fridaResult: Int32 = 0
     func checkJailbreak() -> Int32 { jailbreakResult }
     func checkSimulator() -> Int32 { simulatorResult }
+    func checkFrida() -> Int32 { fridaResult }
 }
 
 // MARK: - Testable variant of DeviceIntegrityModule
@@ -47,6 +51,10 @@ internal final class TestableDeviceIntegrityModule: SecurityModule {
         }
         if config.enableSimulatorCheck && bridge.checkSimulator() != 0 {
             flags.insert(.deviceSimulator)
+        }
+        // Frida detection has no separate config toggle — runs whenever the module is enabled
+        if bridge.checkFrida() != 0 {
+            flags.insert(.fridaDetected)
         }
         return flags
     }
@@ -105,5 +113,19 @@ final class DeviceIntegrityModuleTests: XCTestCase {
         )
         let flags = await module.check()
         XCTAssertFalse(flags.contains(.deviceJailbroken))
+    }
+
+    func testFridaDetectedWhenBridgeReturnsNonZero() async {
+        let bridge = MockDeviceBridge(fridaResult: 1)
+        let module = TestableDeviceIntegrityModule(config: SecurityConfig(), bridge: bridge)
+        let flags = await module.check()
+        XCTAssertTrue(flags.contains(.fridaDetected))
+    }
+
+    func testFridaNotDetectedOnCleanDevice() async {
+        let bridge = MockDeviceBridge(fridaResult: 0)
+        let module = TestableDeviceIntegrityModule(config: SecurityConfig(), bridge: bridge)
+        let flags = await module.check()
+        XCTAssertFalse(flags.contains(.fridaDetected))
     }
 }

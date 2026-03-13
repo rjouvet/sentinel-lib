@@ -29,8 +29,13 @@ internal class DeviceIntegrityModule(
             if (buildEmulator || nativeEmulator) flags.add(SecurityFlag.DEVICE_EMULATOR)
         }
 
-        // Frida (S-010), Xposed (S-011),
-        // Debugger (S-013), Tamper (S-014) added in later stories
+        if (config.enableRootCheck) {
+            // Frida is typically used alongside root access — group under the same config toggle
+            val fridaResult = AndroidBridge.checkFrida()
+            if (fridaResult != 0) flags.add(SecurityFlag.FRIDA_DETECTED)
+        }
+
+        // Xposed (S-011), Debugger (S-013), Tamper (S-014) added in later stories
 
         return flags
     }

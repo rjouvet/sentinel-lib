@@ -28,8 +28,11 @@ internal final class DeviceIntegrityModule: SecurityModule {
             if result != 0 { flags.insert(.deviceSimulator) }
         }
 
-        // Frida (S-010), Substrate (S-012), Debugger (S-013), Tamper (S-015)
-        // added in later stories
+        // Frida detection has no separate config toggle — runs whenever the module is enabled
+        let fridaResult = sec_check_frida()
+        if fridaResult != 0 { flags.insert(.fridaDetected) }
+
+        // Substrate (S-012), Debugger (S-013), Tamper (S-015) added in later stories
 
         return flags
     }

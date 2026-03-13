@@ -126,8 +126,42 @@ int sec_check_simulator(void) {
 #endif
 }
 
+// Bitmask bits for sec_check_frida return value
+#define FRIDA_DYLD_SCAN  (1 << 0)
+#define FRIDA_NAMED_PIPE (1 << 1)
+
+static int checkFridaDyld(void) {
+    const char* fridaLibs[] = {
+        "frida",
+        "cynject",
+        NULL
+    };
+    uint32_t count = _dyld_image_count();
+    for (uint32_t i = 0; i < count; i++) {
+        const char* name = _dyld_get_image_name(i);
+        if (!name) continue;
+        for (int j = 0; fridaLibs[j] != NULL; j++) {
+            if (strstr(name, fridaLibs[j]) != NULL) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+static int checkFridaNamedPipe(void) {
+    char path[64];
+    snprintf(path, sizeof(path), "/tmp/frida-%d", (int)getpid());
+    struct stat st;
+    if (stat(path, &st) == 0) return 1;
+    return 0;
+}
+
 int sec_check_frida(void) {
-    return 0; // Stub — S-010
+    int result = 0;
+    if (checkFridaDyld())      result |= FRIDA_DYLD_SCAN;
+    if (checkFridaNamedPipe()) result |= FRIDA_NAMED_PIPE;
+    return result;
 }
 
 int sec_check_debugger(void) {

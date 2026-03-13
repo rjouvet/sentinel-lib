@@ -3,6 +3,10 @@
 #include <fcntl.h>
 #include <sys/socket.h>
 #include <sys/un.h>
+#include <netinet/in.h>
+#include <arpa/inet.h>
+#include <sys/select.h>
+#include <stdio.h>
 #include <cstring>
 #include <sys/system_properties.h>
 #include "string_vault.h"
@@ -12,6 +16,11 @@
 #define ROOT_MAGISK_SOCKET (1 << 1)
 #define ROOT_DEBUGGABLE    (1 << 2)
 #define ROOT_SYSTEM_WRITABLE (1 << 3)
+
+// Bitmask values for checkFrida() return
+#define FRIDA_TCP_PORT   (1 << 0)
+#define FRIDA_MAPS_SCAN  (1 << 1)
+#define FRIDA_NAMED_PIPE (1 << 2)
 
 static bool checkSuBinary() {
     // Decode and check each su path
@@ -81,6 +90,84 @@ static bool checkQemuFiles() {
     return false;
 }
 
+static int checkFridaTcpPort() {
+    int sock = socket(AF_INET, SOCK_STREAM, 0);
+    if (sock < 0) return 0;
+
+    // Set send/receive timeouts to 100ms to avoid blocking
+    struct timeval tv;
+    tv.tv_sec = 0;
+    tv.tv_usec = 100000; // 100ms
+    setsockopt(sock, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof(tv));
+    setsockopt(sock, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
+
+    struct sockaddr_in addr{};
+    addr.sin_family = AF_INET;
+    addr.sin_port = htons(27042); // frida-server default port
+
+    char ipBuf[16];
+    DEOBFSTR(OBF_FRIDA_PORT_ADDR, ipBuf);
+    addr.sin_addr.s_addr = inet_addr(ipBuf);
+
+    // Set socket non-blocking for connect
+    int flags = fcntl(sock, F_GETFL, 0);
+    fcntl(sock, F_SETFL, flags | O_NONBLOCK);
+
+    int connected = 0;
+    int ret = connect(sock, (struct sockaddr*)&addr, sizeof(addr));
+    if (ret == 0) {
+        connected = 1;
+    } else {
+        // Wait for connect to complete or timeout using select
+        fd_set wfds;
+        FD_ZERO(&wfds);
+        FD_SET(sock, &wfds);
+        struct timeval timeout;
+        timeout.tv_sec = 0;
+        timeout.tv_usec = 100000; // 100ms
+        int sel = select(sock + 1, NULL, &wfds, NULL, &timeout);
+        if (sel > 0) {
+            int err = 0;
+            socklen_t errlen = sizeof(err);
+            getsockopt(sock, SOL_SOCKET, SO_ERROR, &err, &errlen);
+            if (err == 0) connected = 1;
+        }
+    }
+
+    close(sock);
+    return connected;
+}
+
+static int checkFridaMaps() {
+    char mapsPath[32];
+    DEOBFSTR(OBF_PROC_MAPS, mapsPath);
+    FILE* f = fopen(mapsPath, "r");
+    if (!f) return 0;
+
+    char line[256];
+    char ind1[16], ind2[16], ind3[16];
+    DEOBFSTR(OBF_FRIDA_MAPS_1, ind1);
+    DEOBFSTR(OBF_FRIDA_MAPS_2, ind2);
+    DEOBFSTR(OBF_FRIDA_MAPS_3, ind3);
+
+    int found = 0;
+    while (!found && fgets(line, sizeof(line), f)) {
+        if (strstr(line, ind1) || strstr(line, ind2) || strstr(line, ind3)) {
+            found = 1;
+        }
+    }
+    fclose(f);
+    return found;
+}
+
+static int checkFridaNamedPipe() {
+    char pipePrefix[16];
+    DEOBFSTR(OBF_FRIDA_PIPE, pipePrefix);
+    char pipePath[64];
+    snprintf(pipePath, sizeof(pipePath), "%s%d", pipePrefix, (int)getpid());
+    return (access(pipePath, F_OK) == 0) ? 1 : 0;
+}
+
 extern "C" {
 
 JNIEXPORT jint JNICALL
@@ -95,7 +182,11 @@ Java_io_idnow_sentinel_bridge_AndroidBridge_checkRoot(JNIEnv*, jobject) {
 
 JNIEXPORT jint JNICALL
 Java_io_idnow_sentinel_bridge_AndroidBridge_checkFrida(JNIEnv*, jobject) {
-    return 0; // Stub — S-010
+    jint result = 0;
+    if (checkFridaTcpPort())   result |= FRIDA_TCP_PORT;
+    if (checkFridaMaps())      result |= FRIDA_MAPS_SCAN;
+    if (checkFridaNamedPipe()) result |= FRIDA_NAMED_PIPE;
+    return result;
 }
 
 JNIEXPORT jint JNICALL

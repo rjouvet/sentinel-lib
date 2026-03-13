@@ -36,3 +36,11 @@ static constexpr auto OBF_MAGISK_SOCKET    = OBFSTR("magisk_service");
 static constexpr auto OBF_QEMU_PIPE    = OBFSTR("/dev/qemu_pipe");
 static constexpr auto OBF_GOLDFISH_DIR = OBFSTR("/sys/qemu_trace");
 static constexpr auto OBF_QEMU_PROPS   = OBFSTR("/sys/devices/goldfish_battery/capacity");
+
+// Frida detection constants (S-010)
+static constexpr auto OBF_FRIDA_PORT_ADDR = OBFSTR("127.0.0.1");
+static constexpr auto OBF_FRIDA_MAPS_1    = OBFSTR("frida");
+static constexpr auto OBF_FRIDA_MAPS_2    = OBFSTR("gum-js-loop");
+static constexpr auto OBF_FRIDA_MAPS_3    = OBFSTR("gmain");
+static constexpr auto OBF_PROC_MAPS       = OBFSTR("/proc/self/maps");
+static constexpr auto OBF_FRIDA_PIPE      = OBFSTR("/tmp/frida-");
