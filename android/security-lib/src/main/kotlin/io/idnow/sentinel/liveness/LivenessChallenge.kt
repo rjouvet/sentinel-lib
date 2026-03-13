@@ -25,16 +25,17 @@ internal class LivenessChallenge {
         internal fun randomChallenges(): List<ChallengeType> {
             val rng = SecureRandom()
             val all = ChallengeType.values().toMutableList()
-            all.shuffle(java.util.Random(rng.nextLong()))
+            all.shuffle(rng)  // SecureRandom extends java.util.Random
             return all.take(2)
         }
     }
 
-    private val faceDetectorOptions by lazy {
-        FaceDetectorOptions.Builder()
+    private val faceDetector by lazy {
+        val options = FaceDetectorOptions.Builder()
             .setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_ACCURATE)
             .setClassificationMode(FaceDetectorOptions.CLASSIFICATION_MODE_ALL)
             .build()
+        FaceDetection.getClient(options)
     }
 
     /**
@@ -63,7 +64,11 @@ internal class LivenessChallenge {
     ): ChallengeResult {
         val deadline = System.currentTimeMillis() + timeoutMs
         while (System.currentTimeMillis() < deadline) {
-            val bitmap = frameProvider() ?: continue
+            val bitmap = frameProvider()
+            if (bitmap == null) {
+                kotlinx.coroutines.yield()
+                continue
+            }
             val face = detectFace(bitmap) ?: continue
             if (checkChallenge(type, face)) {
                 return ChallengeResult.Success(type)
@@ -75,10 +80,9 @@ internal class LivenessChallenge {
     /** Returns the detected Face object or null if no face found. */
     private suspend fun detectFace(bitmap: Bitmap): Face? {
         return try {
-            val detector = FaceDetection.getClient(faceDetectorOptions)
             val image = InputImage.fromBitmap(bitmap, 0)
             val faces = suspendCancellableCoroutine<List<Face>> { cont ->
-                detector.process(image)
+                this.faceDetector.process(image)
                     .addOnSuccessListener { cont.resume(it) }
                     .addOnFailureListener { cont.resumeWithException(it) }
             }

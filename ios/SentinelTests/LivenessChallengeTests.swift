@@ -16,7 +16,7 @@ final class LivenessChallengeTests: XCTestCase {
 
     func test_randomChallenges_varies_over_many_calls() {
         let results = (0..<50).map { _ in LivenessChallenge.randomChallenges() }
-        let unique = Set(results.map { $0.map { $0 } })
+        let unique = Set(results.map { $0.map { "\($0)" }.joined(separator: ",") })
         XCTAssertGreaterThan(unique.count, 1, "Expected varied challenge sequences over 50 runs")
     }
 

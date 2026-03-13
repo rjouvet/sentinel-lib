@@ -35,6 +35,15 @@ class LivenessChallengeTest {
     }
 
     @Test
+    fun `randomChallenges uses unique values per session`() {
+        repeat(100) {
+            val c = LivenessChallenge.randomChallenges()
+            assertEquals("Must return 2 challenges", 2, c.size)
+            assertEquals("Challenges must be unique", 2, c.toSet().size)
+        }
+    }
+
+    @Test
     fun `execute with empty challengeTypes list returns Success immediately`() = runTest {
         val challenge = LivenessChallenge()
         // Empty challenge list — the for loop never executes;

@@ -90,7 +90,8 @@ internal struct LivenessChallenge {
                   let minY = points.map({ $0.y }).min() else { return false }
             let width = maxX - minX
             let height = maxY - minY
-            return width > 0 && Double(height / width) > 0.3  // tall smile relative to width
+            // A smile widens the mouth: width/height > threshold
+            return height > 0 && Double(width / height) > 2.0  // wide mouth = smile
         }
     }
 
