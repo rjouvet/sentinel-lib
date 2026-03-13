@@ -1,0 +1,63 @@
+package io.idnow.sentinel.modules
+
+import io.idnow.sentinel.SecurityConfig
+import io.idnow.sentinel.SecurityFlag
+import io.mockk.every
+import io.mockk.mockkObject
+import io.mockk.unmockkObject
+import kotlinx.coroutines.test.runTest
+import org.junit.After
+import org.junit.Assert.*
+import org.junit.Before
+import org.junit.Test
+
+class DeviceIntegrityModuleTest {
+
+    @Before
+    fun setUp() {
+        mockkObject(io.idnow.sentinel.bridge.AndroidBridge)
+    }
+
+    @After
+    fun tearDown() {
+        unmockkObject(io.idnow.sentinel.bridge.AndroidBridge)
+    }
+
+    @Test
+    fun `root bitmask non-zero returns DEVICE_ROOTED flag`() = runTest {
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkRoot() } returns 1
+        val module = DeviceIntegrityModule(SecurityConfig())
+        val flags = module.check()
+        assertTrue(SecurityFlag.DEVICE_ROOTED in flags)
+    }
+
+    @Test
+    fun `root bitmask zero returns no DEVICE_ROOTED flag`() = runTest {
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkRoot() } returns 0
+        val module = DeviceIntegrityModule(SecurityConfig())
+        val flags = module.check()
+        assertFalse(SecurityFlag.DEVICE_ROOTED in flags)
+    }
+
+    @Test
+    fun `module disabled when enableRootCheck is false`() {
+        val config = SecurityConfig(
+            enableRootCheck = false,
+            enableEmulatorCheck = false,
+            enableTamperCheck = false
+        )
+        val module = DeviceIntegrityModule(config)
+        assertFalse(module.isEnabled)
+    }
+
+    @Test
+    fun `module enabled when any check flag is true`() {
+        val config = SecurityConfig(
+            enableRootCheck = true,
+            enableEmulatorCheck = false,
+            enableTamperCheck = false
+        )
+        val module = DeviceIntegrityModule(config)
+        assertTrue(module.isEnabled)
+    }
+}

@@ -3,6 +3,7 @@ package io.idnow.sentinel
 import android.content.Context
 import io.idnow.sentinel.aggregation.PolicyEvaluator
 import io.idnow.sentinel.aggregation.SignalAggregator
+import io.idnow.sentinel.modules.DeviceIntegrityModule
 import io.idnow.sentinel.modules.SecurityModule
 
 class SecurityEvaluator(
@@ -40,7 +41,9 @@ class SecurityEvaluator(
      * Modules are added story by story (S-006 onwards).
      */
     private fun buildModuleList(): List<SecurityModule> {
-        // Modules registered here story by story (S-006 onwards)
-        return emptyList()
+        return listOf(
+            DeviceIntegrityModule(config)
+            // Additional modules registered story by story
+        )
     }
 }

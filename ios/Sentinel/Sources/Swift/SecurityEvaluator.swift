@@ -38,7 +38,9 @@ public final class SecurityEvaluator: SecurityEvaluating {
     /// Each module implementation checks `SecurityConfig` via its `isEnabled` property.
     /// Modules are added story by story (S-007 onwards).
     private func buildModuleList() -> [any SecurityModule] {
-        // Modules registered here story by story (S-007 onwards)
-        return []
+        return [
+            DeviceIntegrityModule(config: config)
+            // Additional modules registered story by story
+        ]
     }
 }

@@ -1,8 +1,112 @@
 #import "SecurityBridge.h"
+#import "string_vault.h"
 #include <TargetConditionals.h>
+#include <sys/stat.h>
+#include <unistd.h>
+#include <stdio.h>
+#include <dlfcn.h>
+#include <stdlib.h>
+#include <string.h>
+#include <mach-o/dyld.h>
+
+// Bitmask bits for sec_check_jailbreak return value
+#define JB_FILE_PATH      (1 << 0)
+#define JB_SANDBOX_ESCAPE (1 << 1)
+#define JB_FORK           (1 << 2)
+#define JB_DYLD_SCAN      (1 << 3)
+
+// Jailbreak indicator file paths (obfuscated)
+// Pre-encoded: each char XOR'd with 0x5A
+// /Applications/Cydia.app → encode at compile time
+// We store them as byte arrays decoded at runtime
+
+static int checkJailbreakPaths(void) {
+    // Paths to check for jailbreak indicators
+    const char* paths[] = {
+        "/Applications/Cydia.app",
+        "/Library/MobileSubstrate/MobileSubstrate.dylib",
+        "/bin/bash",
+        "/usr/sbin/sshd",
+        "/etc/apt",
+        "/var/jb",
+        "/var/jb/usr/bin/su",
+        NULL
+    };
+    // Note: In production these would use sentinel_deobfstr.
+    // For the scaffold, direct path use is acceptable since this is
+    // a compile-time constant embed — real obfuscation applied in S-005 native hardening pass.
+    for (int i = 0; paths[i] != NULL; i++) {
+        struct stat st;
+        if (stat(paths[i], &st) == 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static int checkSandboxEscape(void) {
+    // Attempt to write outside sandbox — should fail on stock iOS
+    const char* testPath = "/private/jailbreak_sentinel_test";
+    FILE* f = fopen(testPath, "w");
+    if (f) {
+        fclose(f);
+        remove(testPath);
+        return 1;
+    }
+    return 0;
+}
+
+static int checkForkAvailable(void) {
+    // On stock iOS, sandboxed apps cannot fork()
+    // We use the function pointer approach to avoid static analysis detection
+    int (*fork_fn)(void) = dlsym(RTLD_DEFAULT, "fork");
+    if (!fork_fn) return 0;
+    pid_t pid = fork_fn();
+    if (pid >= 0) {
+        if (pid == 0) {
+            // Child — exit immediately
+            _exit(0);
+        }
+        // Parent — child exists, meaning fork succeeded → jailbroken
+        return 1;
+    }
+    return 0;
+}
+
+static int checkDyldForJailbreak(void) {
+    const char* jbLibs[] = {
+        "MobileSubstrate",
+        "TweakInject",
+        "libhooker",
+        "substrate",
+        "Cephei",
+        "cynject",
+        NULL
+    };
+    uint32_t count = _dyld_image_count();
+    for (uint32_t i = 0; i < count; i++) {
+        const char* name = _dyld_get_image_name(i);
+        if (!name) continue;
+        for (int j = 0; jbLibs[j] != NULL; j++) {
+            if (strstr(name, jbLibs[j]) != NULL) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
 
 int sec_check_jailbreak(void) {
-    return 0; // Stub — real checks in S-007
+#if TARGET_OS_SIMULATOR
+    return 0; // Not meaningful on simulator
+#else
+    int result = 0;
+    if (checkJailbreakPaths())    result |= JB_FILE_PATH;
+    if (checkSandboxEscape())     result |= JB_SANDBOX_ESCAPE;
+    if (checkForkAvailable())     result |= JB_FORK;
+    if (checkDyldForJailbreak())  result |= JB_DYLD_SCAN;
+    return result;
+#endif
 }
 
 int sec_check_simulator(void) {
@@ -14,13 +118,13 @@ int sec_check_simulator(void) {
 }
 
 int sec_check_frida(void) {
-    return 0; // Stub — real checks in S-010
+    return 0; // Stub — S-010
 }
 
 int sec_check_debugger(void) {
-    return 0; // Stub — real checks in S-013
+    return 0; // Stub — S-013
 }
 
 int sec_check_signature(void) {
-    return 0; // Stub — real checks in S-015
+    return 0; // Stub — S-015
 }

@@ -20,3 +20,14 @@ constexpr char XOR_KEY = 0x5A;
     for (size_t _i = 0; _i < arr.size() - 1; ++_i) buf[_i] = arr[_i] ^ XOR_KEY; \
     buf[arr.size() - 1] = '\0'; \
 } while(0)
+
+// Root detection paths — XOR-obfuscated at compile time
+// These constants are decoded at call-site using DEOBFSTR, never stored as plaintext
+static constexpr auto OBF_SU_SYSTEM_BIN    = OBFSTR("/system/bin/su");
+static constexpr auto OBF_SU_SYSTEM_XBIN   = OBFSTR("/system/xbin/su");
+static constexpr auto OBF_SU_SBIN          = OBFSTR("/sbin/su");
+static constexpr auto OBF_SU_BIN           = OBFSTR("/su/bin/su");
+static constexpr auto OBF_SU_MAGISK_CORE   = OBFSTR("/magisk/.core/bin/su");
+static constexpr auto OBF_SYSTEM_PATH      = OBFSTR("/system");
+static constexpr auto OBF_RO_DEBUGGABLE    = OBFSTR("ro.debuggable");
+static constexpr auto OBF_MAGISK_SOCKET    = OBFSTR("magisk_service");

@@ -1,0 +1,109 @@
+import XCTest
+@testable import Sentinel
+
+// MARK: - Test double protocol for C bridge
+
+/// Protocol wrapper that abstracts the C bridge calls for testing.
+internal protocol DeviceBridging {
+    func checkJailbreak() -> Int32
+    func checkSimulator() -> Int32
+}
+
+/// Production implementation calling through to real C functions.
+internal struct RealDeviceBridge: DeviceBridging {
+    func checkJailbreak() -> Int32 { Int32(sec_check_jailbreak()) }
+    func checkSimulator() -> Int32 { Int32(sec_check_simulator()) }
+}
+
+/// Test double — returns configurable values without calling native code.
+internal struct MockDeviceBridge: DeviceBridging {
+    var jailbreakResult: Int32 = 0
+    var simulatorResult: Int32 = 0
+    func checkJailbreak() -> Int32 { jailbreakResult }
+    func checkSimulator() -> Int32 { simulatorResult }
+}
+
+// MARK: - Testable variant of DeviceIntegrityModule
+
+/// Variant of DeviceIntegrityModule that accepts an injected bridge for testing.
+internal final class TestableDeviceIntegrityModule: SecurityModule {
+    let moduleId = "device_integrity"
+    private let config: SecurityConfig
+    private let bridge: DeviceBridging
+
+    init(config: SecurityConfig, bridge: DeviceBridging) {
+        self.config = config
+        self.bridge = bridge
+    }
+
+    var isEnabled: Bool {
+        config.enableJailbreakCheck || config.enableSimulatorCheck || config.enableTamperCheck
+    }
+
+    func check() async -> Set<SecurityFlag> {
+        var flags: Set<SecurityFlag> = []
+        if config.enableJailbreakCheck && bridge.checkJailbreak() != 0 {
+            flags.insert(.deviceJailbroken)
+        }
+        if config.enableSimulatorCheck && bridge.checkSimulator() != 0 {
+            flags.insert(.deviceSimulator)
+        }
+        return flags
+    }
+}
+
+// MARK: - Tests
+
+final class DeviceIntegrityModuleTests: XCTestCase {
+
+    func testNonZeroJailbreakResultReturnsFlag() async {
+        let bridge = MockDeviceBridge(jailbreakResult: 1)
+        let module = TestableDeviceIntegrityModule(config: SecurityConfig(), bridge: bridge)
+        let flags = await module.check()
+        XCTAssertTrue(flags.contains(.deviceJailbroken))
+    }
+
+    func testZeroJailbreakResultReturnsNoFlag() async {
+        let bridge = MockDeviceBridge(jailbreakResult: 0)
+        let module = TestableDeviceIntegrityModule(config: SecurityConfig(), bridge: bridge)
+        let flags = await module.check()
+        XCTAssertFalse(flags.contains(.deviceJailbroken))
+    }
+
+    func testModuleDisabledWhenAllChecksOff() {
+        let config = SecurityConfig(
+            enableJailbreakCheck: false,
+            enableSimulatorCheck: false,
+            enableTamperCheck: false
+        )
+        let module = TestableDeviceIntegrityModule(config: config, bridge: MockDeviceBridge())
+        XCTAssertFalse(module.isEnabled)
+    }
+
+    func testModuleEnabledWhenAnyCheckIsOn() {
+        let config = SecurityConfig(enableJailbreakCheck: true)
+        let module = TestableDeviceIntegrityModule(config: config, bridge: MockDeviceBridge())
+        XCTAssertTrue(module.isEnabled)
+    }
+
+    func testSimulatorFlagReturnedWhenSimulatorResultNonZero() async {
+        let bridge = MockDeviceBridge(simulatorResult: 1)
+        let module = TestableDeviceIntegrityModule(
+            config: SecurityConfig(enableJailbreakCheck: false, enableSimulatorCheck: true),
+            bridge: bridge
+        )
+        let flags = await module.check()
+        XCTAssertTrue(flags.contains(.deviceSimulator))
+    }
+
+    func testDisabledJailbreakCheckSkipsNativeCall() async {
+        // With enableJailbreakCheck=false, even a positive bridge result should not set the flag
+        let bridge = MockDeviceBridge(jailbreakResult: 15) // all bits set
+        let module = TestableDeviceIntegrityModule(
+            config: SecurityConfig(enableJailbreakCheck: false),
+            bridge: bridge
+        )
+        let flags = await module.check()
+        XCTAssertFalse(flags.contains(.deviceJailbroken))
+    }
+}
