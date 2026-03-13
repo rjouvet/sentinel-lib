@@ -12,11 +12,13 @@ final class CaptureViewModel: ObservableObject {
 
     private let evaluator = SecurityEvaluator(config: SecurityConfig(enableSensorCheck: true))
     private var timerTask: Task<Void, Never>?
+    nonisolated(unsafe) private var captureActive = false
 
     func start() {
         flags = nil
         elapsedSeconds = 0
         state = .capturing
+        captureActive = true
         evaluator.startCaptureWindow()
         timerTask = Task {
             while !Task.isCancelled {
@@ -31,6 +33,14 @@ final class CaptureViewModel: ObservableObject {
         timerTask?.cancel()
         timerTask = nil
         flags = evaluator.stopCaptureWindow()
+        captureActive = false
         state = .idle
+    }
+
+    deinit {
+        if captureActive {
+            timerTask?.cancel()
+            evaluator.stopCaptureWindow()
+        }
     }
 }

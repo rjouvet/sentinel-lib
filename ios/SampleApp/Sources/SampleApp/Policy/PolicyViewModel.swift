@@ -31,10 +31,10 @@ final class PolicyViewModel: ObservableObject {
         .overlayDetected:               15,
         .vpnActive:                     10,
         .accessibilityActive:           10,
-        .xposedDetected:                15,
+        .xposedDetected:                30,
         .developmentBuild:              15,
-        .usbDebuggingEnabled:           0,
-        .bootloaderUnlocked:            0
+        .usbDebuggingEnabled:           10,
+        .bootloaderUnlocked:            25
     ]
 
     func apply(to report: SecurityReport) {
