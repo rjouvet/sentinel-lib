@@ -48,7 +48,7 @@ internal class FaceCropPreprocessor {
 
             val cropped = Bitmap.createBitmap(bitmap, clamped.left, clamped.top, clamped.width(), clamped.height())
             Bitmap.createScaledBitmap(cropped, 112, 112, true)
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
             null
         }
     }

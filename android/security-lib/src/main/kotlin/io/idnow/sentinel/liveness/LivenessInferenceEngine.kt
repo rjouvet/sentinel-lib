@@ -61,9 +61,7 @@ internal class LivenessInferenceEngine(
     }
 
     private fun loadModelBuffer(): java.nio.ByteBuffer {
-        val inputStream = assetManager.open(modelPath)
-        val bytes = inputStream.readBytes()
-        inputStream.close()
+        val bytes = assetManager.open(modelPath).use { it.readBytes() }
         val buffer = java.nio.ByteBuffer.allocateDirect(bytes.size)
         buffer.put(bytes)
         buffer.rewind()
