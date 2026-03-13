@@ -90,18 +90,17 @@ final class CameraIntegrityModuleTests: XCTestCase {
 
     func test_analyseTimestamps_constantIntervals_returnsCameraMetadataSuspicious() {
         let module = CameraIntegrityModule(config: SecurityConfig())
-        // Use an exactly IEEE-754 representable interval (1/32 = 0.03125) so that
-        // every computed interval `timestamps[i] - timestamps[i-1]` is bit-for-bit equal.
-        let interval = 0.03125 // 1/32 — exactly representable
-        let timestamps = (0 ..< 10).map { Double($0) * interval }
+        // Realistic 30 fps intervals — not exactly representable in IEEE-754, so consecutive
+        // subtractions produce slightly different bit patterns; CV threshold catches this.
+        let timestamps = stride(from: 0.0, through: 9 * (1.0 / 30.0), by: 1.0 / 30.0).map { $0 }
         let flags = module.analyseTimestamps(timestamps)
         XCTAssertTrue(flags.contains(.cameraMetadataSuspicious))
     }
 
     func test_analyseTimestamps_naturalVariance_returnsNoFlag() {
         let module = CameraIntegrityModule(config: SecurityConfig())
-        // Base interval ~0.033s with ±0.001 jitter — strictly monotonic and varied intervals
-        let jitter: [Double] = [0.0, 0.001, -0.001, 0.002, -0.002, 0.001, -0.001, 0.002, -0.002]
+        // Base interval ~33ms with ±5ms jitter — CV well above 0.01, no flag expected
+        let jitter: [Double] = [0.0, 0.005, -0.005, 0.005, -0.005, 0.005, -0.005, 0.005, -0.005]
         var ts = 0.0
         var timestamps: [Double] = [ts]
         for j in jitter {

@@ -36,22 +36,25 @@ internal struct CameraIntegrityModule: SecurityModule {
     internal func analyseTimestamps(_ timestamps: [Double]) -> Set<SecurityFlag> {
         guard timestamps.count >= 10 else { return [] }
 
-        // Non-monotonic: any timestamp not strictly greater than its predecessor
+        // Non-monotonic OR equal timestamps: any timestamp not strictly greater than its predecessor
         for i in 1 ..< timestamps.count {
             if timestamps[i] <= timestamps[i - 1] {
                 return [.cameraMetadataSuspicious]
             }
         }
 
-        // Constant: all timestamps identical
-        if Set(timestamps).count == 1 {
-            return [.cameraMetadataSuspicious]
-        }
-
-        // Zero inter-frame variance: all intervals identical
+        // Suspiciously regular inter-frame intervals: CV < 1% catches both exactly-constant
+        // and near-constant intervals that evade bit-equality checks (e.g. injected 30 fps)
         let intervals = (1 ..< timestamps.count).map { timestamps[$0] - timestamps[$0 - 1] }
-        if Set(intervals).count == 1 {
-            return [.cameraMetadataSuspicious]
+        if intervals.count >= 2 {
+            let mean = intervals.reduce(0, +) / Double(intervals.count)
+            if mean > 0 {
+                let variance = intervals.reduce(0.0) { $0 + ($1 - mean) * ($1 - mean) } / Double(intervals.count)
+                let cv = variance.squareRoot() / mean
+                if cv < 0.01 {  // < 1% coefficient of variation — suspiciously regular
+                    return [.cameraMetadataSuspicious]
+                }
+            }
         }
 
         return []

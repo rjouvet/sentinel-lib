@@ -335,6 +335,22 @@ class CameraIntegrityModuleTest {
     }
 
     @Test
+    fun `fewer than 10 non-null timestamps skips timestamp checks`() {
+        val results = (0 until 10).map { i ->
+            mockk<CaptureResult>(relaxed = true).also { r ->
+                // 3 out of 10 return null timestamp
+                val ts = if (i < 3) null else (i * 33_333_333L)
+                every { r.get(CaptureResult.SENSOR_TIMESTAMP) } returns ts
+                every { r.get(CaptureResult.SENSOR_EXPOSURE_TIME) } returns null
+                every { r.get(CaptureResult.SENSOR_SENSITIVITY) } returns null
+            }
+        }
+        val module = CameraIntegrityModule(SecurityConfig(), mockContext)
+        val flags = module.analyseCaptureResults(results)
+        assertFalse(SecurityFlag.CAMERA_METADATA_SUSPICIOUS in flags)
+    }
+
+    @Test
     fun `fewer than 10 results returns no flag from timestamp section`() {
         val timestampValues = listOf(100L, 200L, 300L, 400L, 500L)
         val results = timestampValues.map { ts ->
