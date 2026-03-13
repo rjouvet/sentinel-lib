@@ -1,7 +1,7 @@
 package io.idnow.sentinel.modules
 
 import android.content.Context
-import android.graphics.SizeF
+import android.util.SizeF
 import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
 import android.util.Size

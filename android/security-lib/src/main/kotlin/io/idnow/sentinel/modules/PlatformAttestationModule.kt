@@ -44,7 +44,7 @@ internal class PlatformAttestationModule(
             .setNonce(nonce)
             .build()
 
-        val tokenResponse = suspendCancellableCoroutine { cont ->
+        val tokenResponse = suspendCancellableCoroutine<com.google.android.play.core.integrity.IntegrityTokenResponse?> { cont ->
             manager.requestIntegrityToken(request)
                 .addOnSuccessListener { cont.resume(it) }
                 .addOnFailureListener { cont.resume(null) }
