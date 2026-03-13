@@ -1,0 +1,31 @@
+# SwiftShield configuration for the Sentinel library
+# Run as a build phase in Xcode (Release builds only)
+
+# Project to obfuscate
+project: Sentinel/Sentinel.xcodeproj
+scheme: Sentinel
+
+# Build configuration (release only)
+build_configuration: Release
+
+# Symbols to EXCLUDE from renaming — these are public API types
+# that must remain accessible to integrators by name.
+excluded_symbols:
+  # Public protocol
+  - SecurityEvaluating
+
+  # Public entry point
+  - SecurityEvaluator
+
+  # UI + Network helpers
+  - UISecurityHelper
+  - NetworkSecurityHelper
+
+  # Configuration + policy value objects
+  - SecurityConfig
+  - SecurityPolicy
+  - SecurityReport
+
+  # Enumerations (public API surface)
+  - SecurityFlag
+  - RiskLevel
