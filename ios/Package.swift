@@ -21,7 +21,8 @@ let package = Package(
         .target(
             name: "Sentinel",
             dependencies: ["SentinelObjC"],
-            path: "Sentinel/Sources/Swift"
+            path: "Sentinel/Sources/Swift",
+            linkerSettings: [.linkedFramework("Security")]
         ),
         .testTarget(
             name: "SentinelTests",

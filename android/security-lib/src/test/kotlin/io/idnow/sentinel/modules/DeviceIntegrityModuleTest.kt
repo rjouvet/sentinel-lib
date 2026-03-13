@@ -259,4 +259,25 @@ class DeviceIntegrityModuleTest {
         val flags = module.check()
         assertFalse(SecurityFlag.APP_TAMPERED in flags)
     }
+
+    @Test
+    fun `packageManager exception causes APP_TAMPERED flag`() = runTest {
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkRoot() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkEmulator() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
+
+        every {
+            mockPackageManager.getPackageInfo(
+                "io.idnow.sentinel.test",
+                android.content.pm.PackageManager.GET_SIGNING_CERTIFICATES
+            )
+        } throws android.content.pm.PackageManager.NameNotFoundException("test")
+
+        val config = SecurityConfig(enableTamperCheck = true, expectedSignatureSha256 = "anyExpectedHash==")
+        val module = DeviceIntegrityModule(config, mockContext)
+        val flags = module.check()
+        assertTrue(SecurityFlag.APP_TAMPERED in flags)
+    }
 }
