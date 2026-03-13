@@ -1,0 +1,12 @@
+{
+  "": {
+    "swift-dependencies": "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelPackageTests.build/master.swiftdeps"
+  },
+  "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelPackageTests.derived/runner.swift": {
+    "dependencies": "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelPackageTests.build/runner.d",
+    "object": "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelPackageTests.build/runner.swift.o",
+    "swiftmodule": "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelPackageTests.build/runner~partial.swiftmodule",
+    "swift-dependencies": "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelPackageTests.build/runner.swiftdeps",
+    "diagnostics": "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelPackageTests.build/runner.dia"
+  }
+}
