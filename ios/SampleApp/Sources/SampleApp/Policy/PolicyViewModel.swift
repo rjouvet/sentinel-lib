@@ -6,7 +6,7 @@ final class PolicyViewModel: ObservableObject {
 
     @Published var blockLevel: RiskLevel = .high
     @Published var ignoredFlags: Set<SecurityFlag> = []
-    @Published var customWeights: [SecurityFlag: Int] = [:]
+    @Published var customWeights: [SecurityFlag: Int] = PolicyViewModel.defaultWeights
     @Published var isBlocked: Bool?
 
     /// Hardcoded defaults matching ScoreEngine (ScoreEngine is internal — not importable)

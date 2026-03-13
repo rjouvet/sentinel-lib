@@ -34,9 +34,8 @@ struct HomeView: View {
 
                 Button(action: {
                     Task {
-                        if let report = await vm.runEvaluation() {
-                            onReportReady(report)
-                        }
+                        let report = await vm.runEvaluation()
+                        onReportReady(report)
                     }
                 }) {
                     if vm.isLoading {

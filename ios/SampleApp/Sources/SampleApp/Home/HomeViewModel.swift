@@ -18,7 +18,7 @@ final class HomeViewModel: ObservableObject {
     @Published var isLoading = false
     @Published var error: String?
 
-    func runEvaluation() async -> SecurityReport? {
+    func runEvaluation() async -> SecurityReport {
         isLoading = true
         error = nil
         defer { isLoading = false }

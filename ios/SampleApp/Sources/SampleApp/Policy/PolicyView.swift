@@ -32,6 +32,27 @@ struct PolicyView: View {
                 }
             }
 
+            Section("Custom Weights") {
+                ForEach(SecurityFlag.allCases, id: \.self) { flag in
+                    HStack {
+                        Text(flag.rawValue)
+                            .font(.system(.subheadline, design: .monospaced))
+                        Spacer()
+                        Stepper(
+                            value: Binding(
+                                get: { vm.customWeights[flag, default: PolicyViewModel.defaultWeights[flag] ?? 10] },
+                                set: { vm.customWeights[flag] = $0 }
+                            ),
+                            in: 0...40
+                        ) {
+                            Text("\(vm.customWeights[flag, default: PolicyViewModel.defaultWeights[flag] ?? 10])")
+                                .font(.system(.body, design: .monospaced))
+                                .frame(minWidth: 30, alignment: .trailing)
+                        }
+                    }
+                }
+            }
+
             Section {
                 if let report = lastReport {
                     Button("Apply to Last Report") { vm.apply(to: report) }
