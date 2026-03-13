@@ -1,0 +1,30 @@
+name: SentinelSample
+options:
+  bundleIdPrefix: io.idnow.sentinel
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+
+packages:
+  Sentinel:
+    path: ..   # ios/SampleApp/../ = ios/ which contains Package.swift
+
+targets:
+  SentinelSample:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: Sources/SampleApp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.idnow.sentinel.sample
+        SWIFT_VERSION: "5.9"
+        INFOPLIST_FILE: Sources/SampleApp/Info.plist
+        DEVELOPMENT_TEAM: ""          # fill in if signing needed for device
+        CODE_SIGN_IDENTITY: ""
+        CODE_SIGNING_REQUIRED: "NO"
+    dependencies:
+      - package: Sentinel
+        product: Sentinel
