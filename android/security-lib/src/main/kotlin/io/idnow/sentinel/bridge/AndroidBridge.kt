@@ -9,6 +9,7 @@ internal object AndroidBridge {
     external fun checkFrida(): Int
     external fun checkDebugger(): Int
     external fun checkEmulator(): Int
+    external fun checkXposed(): Int
     external fun checkBootloaderState(): String
 
     init {

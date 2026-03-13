@@ -32,9 +32,29 @@ internal class DeviceIntegrityModule(
         val fridaResult = AndroidBridge.checkFrida()
         if (fridaResult != 0) flags.add(SecurityFlag.FRIDA_DETECTED)
 
-        // Xposed (S-011), Debugger (S-013), Tamper (S-014) added in later stories
+        // Kotlin-layer Xposed check (ART classloader scan)
+        val xposedKotlin = detectXposedKotlin()
+        // Native /proc/maps scan
+        val xposedNative = AndroidBridge.checkXposed() != 0
+        if (xposedKotlin || xposedNative) flags.add(SecurityFlag.XPOSED_DETECTED)
+
+        // Debugger (S-013), Tamper (S-014) added in later stories
 
         return flags
+    }
+
+    private fun detectXposedKotlin(): Boolean {
+        // Check if XposedBridge class is loaded in the current classloader
+        try {
+            Class.forName("de.robv.android.xposed.XposedBridge")
+            return true
+        } catch (_: ClassNotFoundException) { }
+
+        // Check classpath for XposedBridge.jar (present on Xposed devices)
+        val classPath = System.getProperty("java.class.path") ?: ""
+        if (classPath.contains("XposedBridge")) return true
+
+        return false
     }
 
     private fun isBuildEmulator(): Boolean {

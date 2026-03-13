@@ -44,3 +44,7 @@ static constexpr auto OBF_FRIDA_MAPS_2    = OBFSTR("gum-js-loop");
 static constexpr auto OBF_FRIDA_MAPS_3    = OBFSTR("gmain");
 static constexpr auto OBF_PROC_MAPS       = OBFSTR("/proc/self/maps");
 static constexpr auto OBF_FRIDA_PIPE      = OBFSTR("/tmp/frida-");
+
+// Xposed/LSPosed indicator strings (S-011)
+static constexpr auto OBF_XPOSED_BRIDGE  = OBFSTR("XposedBridge");
+static constexpr auto OBF_LSPOSED        = OBFSTR("LSPosed");

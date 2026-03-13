@@ -28,6 +28,7 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkRoot() } returns 1
         every { io.idnow.sentinel.bridge.AndroidBridge.checkEmulator() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
         val module = DeviceIntegrityModule(SecurityConfig())
         val flags = module.check()
         assertTrue(SecurityFlag.DEVICE_ROOTED in flags)
@@ -38,6 +39,7 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkRoot() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkEmulator() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
         val module = DeviceIntegrityModule(SecurityConfig())
         val flags = module.check()
         assertFalse(SecurityFlag.DEVICE_ROOTED in flags)
@@ -70,6 +72,7 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkRoot() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkEmulator() } returns 1
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
         val module = DeviceIntegrityModule(SecurityConfig(enableRootCheck = false, enableEmulatorCheck = true, enableTamperCheck = false))
         val flags = module.check()
         assertTrue(SecurityFlag.DEVICE_EMULATOR in flags)
@@ -78,6 +81,7 @@ class DeviceIntegrityModuleTest {
     @Test
     fun `emulator check disabled skips native call`() = runTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
         val module = DeviceIntegrityModule(SecurityConfig(
             enableRootCheck = false,
             enableEmulatorCheck = false,
@@ -92,6 +96,7 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkRoot() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkEmulator() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 1
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
         val module = DeviceIntegrityModule(SecurityConfig())
         val flags = module.check()
         assertTrue(SecurityFlag.FRIDA_DETECTED in flags)
@@ -102,8 +107,31 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkRoot() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkEmulator() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
         val module = DeviceIntegrityModule(SecurityConfig())
         val flags = module.check()
         assertFalse(SecurityFlag.FRIDA_DETECTED in flags)
+    }
+
+    @Test
+    fun `xposed detected via native returns XPOSED_DETECTED flag`() = runTest {
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkRoot() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkEmulator() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 1
+        val module = DeviceIntegrityModule(SecurityConfig())
+        val flags = module.check()
+        assertTrue(SecurityFlag.XPOSED_DETECTED in flags)
+    }
+
+    @Test
+    fun `xposed not detected on clean device`() = runTest {
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkRoot() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkEmulator() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
+        val module = DeviceIntegrityModule(SecurityConfig())
+        val flags = module.check()
+        assertFalse(SecurityFlag.XPOSED_DETECTED in flags)
     }
 }

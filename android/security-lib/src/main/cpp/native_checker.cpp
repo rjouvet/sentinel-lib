@@ -153,6 +153,28 @@ static int checkFridaMaps() {
     return found;
 }
 
+static int checkXposedMaps() {
+    char mapsPath[32];
+    DEOBFSTR(OBF_PROC_MAPS, mapsPath);
+    FILE* f = fopen(mapsPath, "r");
+    if (!f) return 0;
+
+    char line[256];
+    char xposedBridge[16];
+    char lsposed[16];
+    DEOBFSTR(OBF_XPOSED_BRIDGE, xposedBridge);
+    DEOBFSTR(OBF_LSPOSED, lsposed);
+
+    int found = 0;
+    while (!found && fgets(line, sizeof(line), f)) {
+        if (strstr(line, xposedBridge) || strstr(line, lsposed)) {
+            found = 1;
+        }
+    }
+    fclose(f);
+    return found;
+}
+
 static int checkFridaNamedPipe() {
     char pipePrefix[16];
     DEOBFSTR(OBF_FRIDA_PIPE, pipePrefix);
@@ -190,6 +212,11 @@ Java_io_idnow_sentinel_bridge_AndroidBridge_checkDebugger(JNIEnv*, jobject) {
 JNIEXPORT jint JNICALL
 Java_io_idnow_sentinel_bridge_AndroidBridge_checkEmulator(JNIEnv*, jobject) {
     return checkQemuFiles() ? 1 : 0;
+}
+
+JNIEXPORT jint JNICALL
+Java_io_idnow_sentinel_bridge_AndroidBridge_checkXposed(JNIEnv*, jobject) {
+    return checkXposedMaps() ? 1 : 0;
 }
 
 JNIEXPORT jstring JNICALL
