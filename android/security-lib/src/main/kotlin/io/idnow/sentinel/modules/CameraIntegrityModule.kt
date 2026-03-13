@@ -100,12 +100,19 @@ internal class CameraIntegrityModule(
                 }
                 if (nonMonotonic) return setOf(SecurityFlag.CAMERA_METADATA_SUSPICIOUS)
 
-                // Zero inter-frame variance: all intervals identical
+                // Low inter-frame variance: CV < 0.01 is suspiciously uniform (matches iOS threshold)
                 val intervals = (1 until timestamps.size).map { i ->
                     timestamps[i] - timestamps[i - 1]
                 }
-                if (intervals.toSet().size == 1) {
-                    return setOf(SecurityFlag.CAMERA_METADATA_SUSPICIOUS)
+                if (intervals.size >= 2) {
+                    val mean = intervals.average()
+                    if (mean > 0) {
+                        val variance = intervals.map { (it - mean) * (it - mean) }.average()
+                        val cv = Math.sqrt(variance) / mean
+                        if (cv < 0.01) {
+                            return setOf(SecurityFlag.CAMERA_METADATA_SUSPICIOUS)
+                        }
+                    }
                 }
             }
         }

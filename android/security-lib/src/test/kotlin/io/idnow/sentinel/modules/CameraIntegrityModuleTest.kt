@@ -314,8 +314,12 @@ class CameraIntegrityModuleTest {
 
     @Test
     fun `10 timestamps with natural variance in intervals returns no flag`() {
-        val baseInterval = 33333333L
-        val jitter = listOf(0L, 100L, -50L, 200L, -100L, 150L, -200L, 80L, -80L)
+        // Jitter must be large enough that CV > 0.01 (threshold for suspicious uniformity).
+        // With baseInterval ~33_333_333 ns, std dev must exceed ~333_333 ns.
+        // Using jitter values of ±1_000_000–5_000_000 ns gives CV >> 0.01.
+        val baseInterval = 33_333_333L
+        val jitter = listOf(0L, 1_000_000L, -2_000_000L, 3_000_000L, -1_500_000L,
+                            2_500_000L, -3_000_000L, 1_200_000L, -1_200_000L)
         var ts = 0L
         val timestampValues = mutableListOf(ts)
         jitter.forEach { j ->
