@@ -134,4 +134,22 @@ class DeviceIntegrityModuleTest {
         val flags = module.check()
         assertFalse(SecurityFlag.XPOSED_DETECTED in flags)
     }
+
+    @Test
+    fun `xposed detected via kotlin classpath check returns XPOSED_DETECTED flag`() = runTest {
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkRoot() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkEmulator() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
+
+        val originalClassPath = System.getProperty("java.class.path") ?: ""
+        System.setProperty("java.class.path", "/data/app/XposedBridge.jar:$originalClassPath")
+        try {
+            val module = DeviceIntegrityModule(SecurityConfig())
+            val flags = module.check()
+            assertTrue(SecurityFlag.XPOSED_DETECTED in flags)
+        } finally {
+            System.setProperty("java.class.path", originalClassPath)
+        }
+    }
 }

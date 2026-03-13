@@ -48,7 +48,7 @@ internal class DeviceIntegrityModule(
         try {
             Class.forName("de.robv.android.xposed.XposedBridge")
             return true
-        } catch (_: ClassNotFoundException) { }
+        } catch (_: Throwable) { }
 
         // Check classpath for XposedBridge.jar (present on Xposed devices)
         val classPath = System.getProperty("java.class.path") ?: ""
