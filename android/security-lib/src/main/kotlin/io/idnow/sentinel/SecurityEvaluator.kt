@@ -34,6 +34,11 @@ class SecurityEvaluator(
         return emptySet()
     }
 
+    /**
+     * Builds the list of enabled security modules for this evaluation.
+     * Each module implementation checks [SecurityConfig] via its [SecurityModule.isEnabled] property.
+     * Modules are added story by story (S-006 onwards).
+     */
     private fun buildModuleList(): List<SecurityModule> {
         // Modules registered here story by story (S-006 onwards)
         return emptyList()

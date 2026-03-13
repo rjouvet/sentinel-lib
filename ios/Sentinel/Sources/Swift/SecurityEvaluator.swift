@@ -34,6 +34,9 @@ public final class SecurityEvaluator: SecurityEvaluating {
         return []
     }
 
+    /// Builds the list of enabled security modules for this evaluation.
+    /// Each module implementation checks `SecurityConfig` via its `isEnabled` property.
+    /// Modules are added story by story (S-007 onwards).
     private func buildModuleList() -> [any SecurityModule] {
         // Modules registered here story by story (S-007 onwards)
         return []
