@@ -1,4 +1,5 @@
 import Foundation
+import Security
 
 /// Internal module that detects device integrity violations (jailbreak, simulator,
 /// tamper, hooking frameworks, debugger).
@@ -39,8 +40,34 @@ internal final class DeviceIntegrityModule: SecurityModule {
         let debuggerResult = sec_check_debugger()
         if debuggerResult != 0 { flags.insert(.debuggerAttached) }
 
-        // Tamper (S-015) added in later stories
+        if !isCodeSignatureValid() { flags.insert(.appTampered) }
 
         return flags
+    }
+
+    private func isCodeSignatureValid() -> Bool {
+        #if targetEnvironment(simulator)
+        // Code signing validation is not meaningful in the simulator
+        return true
+        #else
+        var staticCode: SecStaticCode?
+        guard let bundleURL = Bundle.main.bundleURL as CFURL? else { return true }
+
+        guard SecStaticCodeCreateWithPath(bundleURL, SecCSFlags(), &staticCode) == errSecSuccess,
+              let code = staticCode else {
+            return true // Cannot create code object — assume valid (non-jailbroken device enforces this)
+        }
+
+        let bundleId = Bundle.main.bundleIdentifier ?? ""
+        let requirementString = "anchor apple generic and identifier \"\(bundleId)\"" as CFString
+        var requirement: SecRequirement?
+        guard SecRequirementCreateWithString(requirementString, SecCSFlags(), &requirement) == errSecSuccess,
+              let req = requirement else {
+            return true
+        }
+
+        let status = SecStaticCodeCheckValidity(code, SecCSFlags(), req)
+        return status == errSecSuccess
+        #endif
     }
 }
