@@ -1,3 +1,0 @@
-module Sentinel {
-    header "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-4-liveness/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/include/Sentinel-Swift.h"
-}
