@@ -71,4 +71,51 @@ final class CameraIntegrityModuleTests: XCTestCase {
         // On simulator or a device without external cameras this must be empty and must not crash
         XCTAssertFalse(flags.contains(.virtualCamera), "No external cameras expected in simulator/CI environment")
     }
+
+    // MARK: - analyseTimestamps — S-040 Frame Timestamp Anomaly Detection
+
+    func test_analyseTimestamps_identicalValues_returnsCameraMetadataSuspicious() {
+        let module = CameraIntegrityModule(config: SecurityConfig())
+        let timestamps = Array(repeating: 1.0, count: 10)
+        let flags = module.analyseTimestamps(timestamps)
+        XCTAssertTrue(flags.contains(.cameraMetadataSuspicious))
+    }
+
+    func test_analyseTimestamps_nonMonotonic_returnsCameraMetadataSuspicious() {
+        let module = CameraIntegrityModule(config: SecurityConfig())
+        let timestamps = [0.033, 0.066, 0.099, 0.132, 0.165, 0.198, 0.231, 0.264, 0.250, 0.330]
+        let flags = module.analyseTimestamps(timestamps)
+        XCTAssertTrue(flags.contains(.cameraMetadataSuspicious))
+    }
+
+    func test_analyseTimestamps_constantIntervals_returnsCameraMetadataSuspicious() {
+        let module = CameraIntegrityModule(config: SecurityConfig())
+        // Use an exactly IEEE-754 representable interval (1/32 = 0.03125) so that
+        // every computed interval `timestamps[i] - timestamps[i-1]` is bit-for-bit equal.
+        let interval = 0.03125 // 1/32 — exactly representable
+        let timestamps = (0 ..< 10).map { Double($0) * interval }
+        let flags = module.analyseTimestamps(timestamps)
+        XCTAssertTrue(flags.contains(.cameraMetadataSuspicious))
+    }
+
+    func test_analyseTimestamps_naturalVariance_returnsNoFlag() {
+        let module = CameraIntegrityModule(config: SecurityConfig())
+        // Base interval ~0.033s with ±0.001 jitter — strictly monotonic and varied intervals
+        let jitter: [Double] = [0.0, 0.001, -0.001, 0.002, -0.002, 0.001, -0.001, 0.002, -0.002]
+        var ts = 0.0
+        var timestamps: [Double] = [ts]
+        for j in jitter {
+            ts += 0.033 + j
+            timestamps.append(ts)
+        }
+        let flags = module.analyseTimestamps(timestamps)
+        XCTAssertFalse(flags.contains(.cameraMetadataSuspicious))
+    }
+
+    func test_analyseTimestamps_fewerThan10_returnsNoFlag() {
+        let module = CameraIntegrityModule(config: SecurityConfig())
+        let timestamps = [0.033, 0.066, 0.099, 0.132, 0.165]
+        let flags = module.analyseTimestamps(timestamps)
+        XCTAssertFalse(flags.contains(.cameraMetadataSuspicious))
+    }
 }

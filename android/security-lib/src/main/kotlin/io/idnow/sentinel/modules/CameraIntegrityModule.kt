@@ -88,6 +88,33 @@ internal class CameraIntegrityModule(
             return setOf(SecurityFlag.CAMERA_METADATA_SUSPICIOUS)
         }
 
+        // S-040: Timestamp anomaly detection — requires ≥ 10 results
+        if (results.size >= 10) {
+            val timestamps = results.mapNotNull {
+                it.get(android.hardware.camera2.CaptureResult.SENSOR_TIMESTAMP)
+            }
+            if (timestamps.size >= 10) {
+                // Non-monotonic: any timestamp is not strictly greater than its predecessor
+                val nonMonotonic = (1 until timestamps.size).any { i ->
+                    timestamps[i] <= timestamps[i - 1]
+                }
+                if (nonMonotonic) return setOf(SecurityFlag.CAMERA_METADATA_SUSPICIOUS)
+
+                // Constant: all timestamps identical
+                if (timestamps.toSet().size == 1) {
+                    return setOf(SecurityFlag.CAMERA_METADATA_SUSPICIOUS)
+                }
+
+                // Zero inter-frame variance: all intervals identical
+                val intervals = (1 until timestamps.size).map { i ->
+                    timestamps[i] - timestamps[i - 1]
+                }
+                if (intervals.toSet().size == 1) {
+                    return setOf(SecurityFlag.CAMERA_METADATA_SUSPICIOUS)
+                }
+            }
+        }
+
         return emptySet()
     }
 

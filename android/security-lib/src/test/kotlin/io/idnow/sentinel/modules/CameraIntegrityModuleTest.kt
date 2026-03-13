@@ -262,4 +262,90 @@ class CameraIntegrityModuleTest {
         val flags = module.analyseCaptureResults(listOf(result))
         assertTrue(flags.isEmpty())
     }
+
+    // S-040: Frame Timestamp Anomaly Detection tests
+
+    @Test
+    fun `10 identical SENSOR_TIMESTAMP values returns CAMERA_METADATA_SUSPICIOUS`() {
+        val results = (1..10).map {
+            mockk<CaptureResult>(relaxed = true).also { result ->
+                every { result.get(CaptureResult.SENSOR_EXPOSURE_TIME) } returns null
+                every { result.get(CaptureResult.SENSOR_SENSITIVITY) } returns null
+                every { result.get(CaptureResult.SENSOR_TIMESTAMP) } returns 1000000000L
+            }
+        }
+        val module = CameraIntegrityModule(SecurityConfig(), mockContext)
+        val flags = module.analyseCaptureResults(results)
+        assertTrue(SecurityFlag.CAMERA_METADATA_SUSPICIOUS in flags)
+    }
+
+    @Test
+    fun `non-monotonic SENSOR_TIMESTAMP returns CAMERA_METADATA_SUSPICIOUS`() {
+        val timestampValues = listOf(
+            100L, 200L, 300L, 400L, 500L, 600L, 700L, 800L, 700L, 1000L
+        )
+        val results = timestampValues.map { ts ->
+            mockk<CaptureResult>(relaxed = true).also { result ->
+                every { result.get(CaptureResult.SENSOR_EXPOSURE_TIME) } returns null
+                every { result.get(CaptureResult.SENSOR_SENSITIVITY) } returns null
+                every { result.get(CaptureResult.SENSOR_TIMESTAMP) } returns ts
+            }
+        }
+        val module = CameraIntegrityModule(SecurityConfig(), mockContext)
+        val flags = module.analyseCaptureResults(results)
+        assertTrue(SecurityFlag.CAMERA_METADATA_SUSPICIOUS in flags)
+    }
+
+    @Test
+    fun `10 timestamps with identical inter-frame intervals returns CAMERA_METADATA_SUSPICIOUS`() {
+        val interval = 33333333L
+        val timestampValues = (0 until 10).map { it * interval }
+        val results = timestampValues.map { ts ->
+            mockk<CaptureResult>(relaxed = true).also { result ->
+                every { result.get(CaptureResult.SENSOR_EXPOSURE_TIME) } returns null
+                every { result.get(CaptureResult.SENSOR_SENSITIVITY) } returns null
+                every { result.get(CaptureResult.SENSOR_TIMESTAMP) } returns ts
+            }
+        }
+        val module = CameraIntegrityModule(SecurityConfig(), mockContext)
+        val flags = module.analyseCaptureResults(results)
+        assertTrue(SecurityFlag.CAMERA_METADATA_SUSPICIOUS in flags)
+    }
+
+    @Test
+    fun `10 timestamps with natural variance in intervals returns no flag`() {
+        val baseInterval = 33333333L
+        val jitter = listOf(0L, 100L, -50L, 200L, -100L, 150L, -200L, 80L, -80L)
+        var ts = 0L
+        val timestampValues = mutableListOf(ts)
+        jitter.forEach { j ->
+            ts += baseInterval + j
+            timestampValues.add(ts)
+        }
+        val results = timestampValues.map { t ->
+            mockk<CaptureResult>(relaxed = true).also { result ->
+                every { result.get(CaptureResult.SENSOR_EXPOSURE_TIME) } returns null
+                every { result.get(CaptureResult.SENSOR_SENSITIVITY) } returns null
+                every { result.get(CaptureResult.SENSOR_TIMESTAMP) } returns t
+            }
+        }
+        val module = CameraIntegrityModule(SecurityConfig(), mockContext)
+        val flags = module.analyseCaptureResults(results)
+        assertFalse(SecurityFlag.CAMERA_METADATA_SUSPICIOUS in flags)
+    }
+
+    @Test
+    fun `fewer than 10 results returns no flag from timestamp section`() {
+        val timestampValues = listOf(100L, 200L, 300L, 400L, 500L)
+        val results = timestampValues.map { ts ->
+            mockk<CaptureResult>(relaxed = true).also { result ->
+                every { result.get(CaptureResult.SENSOR_EXPOSURE_TIME) } returns null
+                every { result.get(CaptureResult.SENSOR_SENSITIVITY) } returns null
+                every { result.get(CaptureResult.SENSOR_TIMESTAMP) } returns ts
+            }
+        }
+        val module = CameraIntegrityModule(SecurityConfig(), mockContext)
+        val flags = module.analyseCaptureResults(results)
+        assertFalse(SecurityFlag.CAMERA_METADATA_SUSPICIOUS in flags)
+    }
 }
