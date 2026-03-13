@@ -14,4 +14,7 @@ int sec_check_debugger(void);
 // Signature validation (returns 0 = valid, non-zero = tampered)
 int sec_check_signature(void);
 
+// Substrate/libhooker/TweakInject detection (separate signal from jailbreak)
+int sec_check_substrate(void);
+
 #endif /* SecurityBridge_h */

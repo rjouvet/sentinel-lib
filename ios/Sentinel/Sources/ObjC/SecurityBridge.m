@@ -164,6 +164,36 @@ int sec_check_frida(void) {
     return result;
 }
 
+static int checkDyldForSubstrate(void) {
+    const char* substrateLibs[] = {
+        "MobileSubstrate",
+        "SubstrateLoader",
+        "TweakInject",
+        "libhooker",
+        "Orion",
+        NULL
+    };
+    uint32_t count = _dyld_image_count();
+    for (uint32_t i = 0; i < count; i++) {
+        const char* name = _dyld_get_image_name(i);
+        if (!name) continue;
+        for (int j = 0; substrateLibs[j] != NULL; j++) {
+            if (strstr(name, substrateLibs[j]) != NULL) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+int sec_check_substrate(void) {
+#if TARGET_OS_SIMULATOR
+    return 0; // Not meaningful on simulator
+#else
+    return checkDyldForSubstrate();
+#endif
+}
+
 int sec_check_debugger(void) {
     return 0; // Stub — S-013
 }

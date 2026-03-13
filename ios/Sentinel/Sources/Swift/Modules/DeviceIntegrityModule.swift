@@ -32,7 +32,11 @@ internal final class DeviceIntegrityModule: SecurityModule {
         let fridaResult = sec_check_frida()
         if fridaResult != 0 { flags.insert(.fridaDetected) }
 
-        // Substrate (S-012), Debugger (S-013), Tamper (S-015) added in later stories
+        // Substrate/libhooker/TweakInject detection — separate dyld scan signal (S-012)
+        let substrateResult = sec_check_substrate()
+        if substrateResult != 0 { flags.insert(.substrateDetected) }
+
+        // Debugger (S-013), Tamper (S-015) added in later stories
 
         return flags
     }
