@@ -46,6 +46,8 @@ dependencies {
     compileOnly("com.google.android.play:integrity:1.4.0")
     // MLKit face detection for S-031 video injection correlation — compileOnly; host SDK provides runtime dep
     compileOnly("com.google.mlkit:face-detection:16.1.7")
+    // TFLite for S-041 passive liveness — compileOnly; host SDK provides runtime dep
+    compileOnly("org.tensorflow:tensorflow-lite:2.14.0")
     // Coroutines for suspend functions
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
 

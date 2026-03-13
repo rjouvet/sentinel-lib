@@ -19,6 +19,7 @@ import io.idnow.sentinel.modules.NetworkIntegrityModule
 import io.idnow.sentinel.modules.PlatformAttestationModule
 import io.idnow.sentinel.modules.ScreenIntegrityModule
 import io.idnow.sentinel.modules.SecurityModule
+import io.idnow.sentinel.modules.LivenessModule
 import io.idnow.sentinel.modules.SensorIntegrityModule
 import java.util.concurrent.CopyOnWriteArrayList
 
@@ -205,7 +206,27 @@ class SecurityEvaluator(
             ScreenIntegrityModule(config, context),
             NetworkIntegrityModule(config, context),
             SensorIntegrityModule(config, context),
-            attestationModule
+            attestationModule,
+            if (config.enableLiveness) LivenessModule(config, context) else null
         )
+    }
+
+    /**
+     * Evaluate liveness for a single frame.
+     * Crops the largest face, runs TFLite inference, and returns flags.
+     * Returns [SecurityFlag.LIVENESS_CHECK_FAILED] if score < 0.5 or no face detected.
+     * Returns empty set if [SecurityConfig.enableLiveness] is false or [SecurityConfig.livenessModelPath] is null.
+     */
+    override suspend fun evaluateLiveness(bitmap: android.graphics.Bitmap): Set<SecurityFlag> {
+        if (!config.enableLiveness || config.livenessModelPath == null) return emptySet()
+        val preprocessor = io.idnow.sentinel.liveness.FaceCropPreprocessor()
+        val cropped = preprocessor.detectAndCrop(bitmap) ?: return setOf(SecurityFlag.LIVENESS_CHECK_FAILED)
+        val engine = io.idnow.sentinel.liveness.LivenessInferenceEngine(config.livenessModelPath, context.assets)
+        return try {
+            val score = engine.runInference(cropped)
+            if (score < 0.5f) setOf(SecurityFlag.LIVENESS_CHECK_FAILED) else emptySet()
+        } finally {
+            engine.close()
+        }
     }
 }

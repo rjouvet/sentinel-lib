@@ -45,4 +45,12 @@ interface SecurityEvaluatorContract {
      * Activity.onDestroy() or ViewModel.onCleared().
      */
     fun release()
+
+    /**
+     * Evaluate liveness for a single frame.
+     * Crops the largest face, runs TFLite inference, and returns flags.
+     * Returns [SecurityFlag.LIVENESS_CHECK_FAILED] if score < 0.5 or no face detected.
+     * Returns empty set if [SecurityConfig.enableLiveness] is false or [SecurityConfig.livenessModelPath] is null.
+     */
+    suspend fun evaluateLiveness(bitmap: android.graphics.Bitmap): Set<SecurityFlag>
 }
