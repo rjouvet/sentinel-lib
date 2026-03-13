@@ -26,6 +26,7 @@ class DeviceIntegrityModuleTest {
     @Test
     fun `root bitmask non-zero returns DEVICE_ROOTED flag`() = runTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkRoot() } returns 1
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkEmulator() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
         val module = DeviceIntegrityModule(SecurityConfig())
         val flags = module.check()
@@ -35,6 +36,7 @@ class DeviceIntegrityModuleTest {
     @Test
     fun `root bitmask zero returns no DEVICE_ROOTED flag`() = runTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkRoot() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkEmulator() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
         val module = DeviceIntegrityModule(SecurityConfig())
         val flags = module.check()
@@ -67,6 +69,7 @@ class DeviceIntegrityModuleTest {
     fun `emulator detected via native returns DEVICE_EMULATOR`() = runTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkRoot() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkEmulator() } returns 1
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
         val module = DeviceIntegrityModule(SecurityConfig(enableRootCheck = false, enableEmulatorCheck = true, enableTamperCheck = false))
         val flags = module.check()
         assertTrue(SecurityFlag.DEVICE_EMULATOR in flags)
@@ -74,7 +77,7 @@ class DeviceIntegrityModuleTest {
 
     @Test
     fun `emulator check disabled skips native call`() = runTest {
-        every { io.idnow.sentinel.bridge.AndroidBridge.checkRoot() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
         val module = DeviceIntegrityModule(SecurityConfig(
             enableRootCheck = false,
             enableEmulatorCheck = false,

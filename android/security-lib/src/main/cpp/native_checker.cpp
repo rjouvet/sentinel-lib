@@ -94,13 +94,6 @@ static int checkFridaTcpPort() {
     int sock = socket(AF_INET, SOCK_STREAM, 0);
     if (sock < 0) return 0;
 
-    // Set send/receive timeouts to 100ms to avoid blocking
-    struct timeval tv;
-    tv.tv_sec = 0;
-    tv.tv_usec = 100000; // 100ms
-    setsockopt(sock, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof(tv));
-    setsockopt(sock, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
-
     struct sockaddr_in addr{};
     addr.sin_family = AF_INET;
     addr.sin_port = htons(27042); // frida-server default port
