@@ -21,6 +21,7 @@ final class CaptureViewModel: ObservableObject {
         timerTask = Task {
             while !Task.isCancelled {
                 try? await Task.sleep(nanoseconds: 1_000_000_000)
+                guard !Task.isCancelled else { break }
                 elapsedSeconds += 1
             }
         }

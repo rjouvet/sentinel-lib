@@ -57,7 +57,6 @@ struct PolicyView: View {
                 if let report = lastReport {
                     Button("Apply to Last Report") { vm.apply(to: report) }
                         .frame(maxWidth: .infinity)
-                        .buttonStyle(.borderedProminent)
                 } else {
                     Text("Run an evaluation first (Home tab).")
                         .font(.subheadline)

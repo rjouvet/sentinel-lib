@@ -10,12 +10,18 @@ final class LivenessViewModel: ObservableObject {
     @Published var isRunning = false
 
     private let evaluator = SecurityEvaluator(config: SecurityConfig(enableLiveness: true))
+    private var activeTask: Task<Void, Never>?
+
+    deinit {
+        activeTask?.cancel()
+    }
 
     /// Calls evaluateLiveness() with a blank 1x1 CVPixelBuffer.
     /// With no model path set, the library returns empty set (no LIVENESS_CHECK_FAILED).
     /// A real integration passes an actual camera frame with a CoreML model loaded.
     func simulatePassiveFrame() {
-        Task {
+        activeTask?.cancel()
+        activeTask = Task {
             isRunning = true
             defer { isRunning = false }
 
@@ -34,7 +40,8 @@ final class LivenessViewModel: ObservableObject {
     /// The empty stream causes the challenge to time out — demonstrating the timeout result.
     /// A real integration provides a live CMSampleBuffer stream from the camera.
     func startActiveChallenge() {
-        Task {
+        activeTask?.cancel()
+        activeTask = Task {
             isRunning = true
             defer { isRunning = false }
 

@@ -25,8 +25,12 @@ final class CameraViewModel: ObservableObject {
 
     func evaluate(device: AVCaptureDevice) {
         evaluating = device.uniqueID
-        let flags = evaluator.evaluateCamera(device)
-        results[device.uniqueID] = flags
-        evaluating = nil
+        Task {
+            let flags = await Task.detached(priority: .userInitiated) { [evaluator = self.evaluator] in
+                evaluator.evaluateCamera(device)
+            }.value
+            results[device.uniqueID] = flags
+            evaluating = nil
+        }
     }
 }
