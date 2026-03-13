@@ -53,4 +53,14 @@ interface SecurityEvaluatorContract {
      * Returns empty set if [SecurityConfig.enableLiveness] is false or [SecurityConfig.livenessModelPath] is null.
      */
     suspend fun evaluateLiveness(bitmap: android.graphics.Bitmap): Set<SecurityFlag>
+
+    /**
+     * Run an active liveness challenge.
+     * Phase 4 addition — requires enableLiveness = true.
+     * @param frameProvider called repeatedly to get frames
+     * @return ChallengeResult (Success/Failure/Timeout)
+     */
+    suspend fun startLivenessChallenge(
+        frameProvider: suspend () -> android.graphics.Bitmap?
+    ): io.idnow.sentinel.liveness.ChallengeResult
 }

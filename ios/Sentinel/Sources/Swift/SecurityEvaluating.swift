@@ -1,4 +1,5 @@
 import AVFoundation
+import CoreMedia
 import Foundation
 
 /// Contract protocol for the security evaluator.
@@ -31,4 +32,8 @@ public protocol SecurityEvaluating {
     /// Returns .livenessCheckFailed if score < 0.5 or no face detected.
     /// Returns empty if enableLiveness is false or livenessModelPath is nil.
     func evaluateLiveness(_ pixelBuffer: CVPixelBuffer) async -> Set<SecurityFlag>
+
+    /// Run an active liveness challenge against an AsyncStream of camera frames.
+    /// Returns .timeout immediately if enableLiveness is false.
+    func startLivenessChallenge(frameStream: AsyncStream<CMSampleBuffer>) async -> ChallengeResult
 }

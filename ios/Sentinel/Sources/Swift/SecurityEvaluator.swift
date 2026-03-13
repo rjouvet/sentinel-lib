@@ -1,4 +1,5 @@
 import AVFoundation
+import CoreMedia
 import CoreML
 import CoreMotion
 import CoreVideo
@@ -211,7 +212,14 @@ public final class SecurityEvaluator: SecurityEvaluating {
         ]
     }
 
-    // MARK: - Liveness (S-042)
+    // MARK: - Liveness (S-042 / S-043)
+
+    /// Run an active liveness challenge against an AsyncStream of camera frames.
+    /// Returns .timeout immediately if enableLiveness is false.
+    public func startLivenessChallenge(frameStream: AsyncStream<CMSampleBuffer>) async -> ChallengeResult {
+        guard config.enableLiveness else { return .timeout }
+        return await LivenessChallenge().execute(frameStream: frameStream)
+    }
 
     /// Evaluate liveness for a single CVPixelBuffer frame.
     /// Returns .livenessCheckFailed if score < 0.5 or no face detected.

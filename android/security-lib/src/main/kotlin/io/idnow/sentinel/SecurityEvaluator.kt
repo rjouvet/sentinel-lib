@@ -212,6 +212,19 @@ class SecurityEvaluator(
     }
 
     /**
+     * Run an active liveness challenge.
+     * Phase 4 addition — requires enableLiveness = true.
+     * @param frameProvider called repeatedly to get frames
+     * @return ChallengeResult (Success/Failure/Timeout)
+     */
+    override suspend fun startLivenessChallenge(
+        frameProvider: suspend () -> android.graphics.Bitmap?
+    ): io.idnow.sentinel.liveness.ChallengeResult {
+        if (!config.enableLiveness) return io.idnow.sentinel.liveness.ChallengeResult.Timeout
+        return io.idnow.sentinel.liveness.LivenessChallenge().execute(frameProvider)
+    }
+
+    /**
      * Evaluate liveness for a single frame.
      * Crops the largest face, runs TFLite inference, and returns flags.
      * Returns [SecurityFlag.LIVENESS_CHECK_FAILED] if score < 0.5 or no face detected.
