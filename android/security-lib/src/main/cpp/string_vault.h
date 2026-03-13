@@ -31,3 +31,8 @@ static constexpr auto OBF_SU_MAGISK_CORE   = OBFSTR("/magisk/.core/bin/su");
 static constexpr auto OBF_SYSTEM_PATH      = OBFSTR("/system");
 static constexpr auto OBF_RO_DEBUGGABLE    = OBFSTR("ro.debuggable");
 static constexpr auto OBF_MAGISK_SOCKET    = OBFSTR("magisk_service");
+
+// Emulator detection paths
+static constexpr auto OBF_QEMU_PIPE    = OBFSTR("/dev/qemu_pipe");
+static constexpr auto OBF_GOLDFISH_DIR = OBFSTR("/sys/qemu_trace");
+static constexpr auto OBF_QEMU_PROPS   = OBFSTR("/sys/devices/goldfish_battery/capacity");

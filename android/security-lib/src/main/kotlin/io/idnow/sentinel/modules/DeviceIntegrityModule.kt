@@ -21,9 +21,38 @@ internal class DeviceIntegrityModule(
             if (rootResult != 0) flags.add(SecurityFlag.DEVICE_ROOTED)
         }
 
-        // Emulator check (S-008), Frida (S-010), Xposed (S-011),
+        if (config.enableEmulatorCheck) {
+            // Kotlin Build property checks (these are harder to hook than native JNI calls
+            // for Build properties, but native QEMU file check provides the stronger signal)
+            val buildEmulator = isBuildEmulator()
+            val nativeEmulator = AndroidBridge.checkEmulator() != 0
+            if (buildEmulator || nativeEmulator) flags.add(SecurityFlag.DEVICE_EMULATOR)
+        }
+
+        // Frida (S-010), Xposed (S-011),
         // Debugger (S-013), Tamper (S-014) added in later stories
 
         return flags
+    }
+
+    private fun isBuildEmulator(): Boolean {
+        val fingerprint = android.os.Build.FINGERPRINT.lowercase()
+        val model = android.os.Build.MODEL.lowercase()
+        val manufacturer = android.os.Build.MANUFACTURER.lowercase()
+        val hardware = android.os.Build.HARDWARE.lowercase()
+        val product = android.os.Build.PRODUCT.lowercase()
+
+        return fingerprint.contains("generic") ||
+            fingerprint.contains("unknown") ||
+            model.contains("google_sdk") ||
+            model.contains("emulator") ||
+            model.contains("android sdk built for") ||
+            hardware.contains("goldfish") ||
+            hardware.contains("ranchu") ||
+            product.contains("sdk") ||
+            product.contains("emulator") ||
+            product.contains("simulator") ||
+            manufacturer.contains("genymotion") ||
+            (manufacturer.contains("unknown") && model.contains("unknown"))
     }
 }

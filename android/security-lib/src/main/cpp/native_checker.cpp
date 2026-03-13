@@ -70,6 +70,17 @@ static bool checkSystemWritable() {
     return access(buf, W_OK) == 0;
 }
 
+static bool checkQemuFiles() {
+    char buf[64];
+    DEOBFSTR(OBF_QEMU_PIPE, buf);
+    if (access(buf, F_OK) == 0) return true;
+    DEOBFSTR(OBF_GOLDFISH_DIR, buf);
+    if (access(buf, F_OK) == 0) return true;
+    DEOBFSTR(OBF_QEMU_PROPS, buf);
+    if (access(buf, F_OK) == 0) return true;
+    return false;
+}
+
 extern "C" {
 
 JNIEXPORT jint JNICALL
@@ -94,7 +105,7 @@ Java_io_idnow_sentinel_bridge_AndroidBridge_checkDebugger(JNIEnv*, jobject) {
 
 JNIEXPORT jint JNICALL
 Java_io_idnow_sentinel_bridge_AndroidBridge_checkEmulator(JNIEnv*, jobject) {
-    return 0; // Stub — S-008
+    return checkQemuFiles() ? 1 : 0;
 }
 
 JNIEXPORT jstring JNICALL

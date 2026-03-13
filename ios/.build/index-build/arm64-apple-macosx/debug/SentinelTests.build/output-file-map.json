@@ -1,0 +1,33 @@
+{
+  "": {
+    "swift-dependencies": "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/master.swiftdeps"
+  },
+  "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/SentinelTests/Aggregation/ScoreEngineTests.swift": {
+    "dependencies": "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/ScoreEngineTests.d",
+    "object": "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/ScoreEngineTests.swift.o",
+    "swiftmodule": "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/ScoreEngineTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/ScoreEngineTests.swiftdeps",
+    "diagnostics": "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/ScoreEngineTests.dia"
+  },
+  "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/SentinelTests/Aggregation/SignalAggregatorTests.swift": {
+    "dependencies": "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/SignalAggregatorTests.d",
+    "object": "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/SignalAggregatorTests.swift.o",
+    "swiftmodule": "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/SignalAggregatorTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/SignalAggregatorTests.swiftdeps",
+    "diagnostics": "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/SignalAggregatorTests.dia"
+  },
+  "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/SentinelTests/SecurityConfigTests.swift": {
+    "dependencies": "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/SecurityConfigTests.d",
+    "object": "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/SecurityConfigTests.swift.o",
+    "swiftmodule": "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/SecurityConfigTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/SecurityConfigTests.swiftdeps",
+    "diagnostics": "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/SecurityConfigTests.dia"
+  },
+  "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/SentinelTests/SecurityEvaluatorTests.swift": {
+    "dependencies": "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/SecurityEvaluatorTests.d",
+    "object": "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/SecurityEvaluatorTests.swift.o",
+    "swiftmodule": "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/SecurityEvaluatorTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/SecurityEvaluatorTests.swiftdeps",
+    "diagnostics": "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/SecurityEvaluatorTests.dia"
+  }
+}

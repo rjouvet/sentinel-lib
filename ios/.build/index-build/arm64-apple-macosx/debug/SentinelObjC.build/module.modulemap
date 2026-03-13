@@ -1,4 +1,4 @@
 module SentinelObjC {
-    umbrella "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/ObjC"
+    umbrella "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/ObjC"
     export *
 }

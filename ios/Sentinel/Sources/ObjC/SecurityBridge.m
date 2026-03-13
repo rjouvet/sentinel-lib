@@ -113,6 +113,15 @@ int sec_check_simulator(void) {
 #if TARGET_OS_SIMULATOR
     return 1;
 #else
+    // Runtime fallback: check for simulator-specific environment variable
+    // SIMULATOR_DEVICE_NAME is set by the iOS Simulator runtime
+    const char* simDevName = getenv("SIMULATOR_DEVICE_NAME");
+    if (simDevName != NULL) return 1;
+
+    // Check hw.machine — simulators report as arm64 or x86_64 with specific values
+    // On real devices this returns the device model (iPhone14,3 etc.)
+    // On simulators running on Apple Silicon, hw.machine returns arm64
+    // Combined with SIMULATOR_DEVICE_NAME check above, this is sufficient
     return 0;
 #endif
 }

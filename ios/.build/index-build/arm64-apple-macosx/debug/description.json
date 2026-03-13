@@ -1,6 +1,10 @@
 {
   "builtTestProducts" : [
-
+    {
+      "binaryPath" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelPackageTests.xctest/Contents/MacOS/SentinelPackageTests",
+      "packagePath" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios",
+      "productName" : "SentinelPackageTests"
+    }
   ],
   "copyCommands" : {
 
@@ -19,75 +23,95 @@
   "swiftCommands" : {
     "C.Sentinel-arm64-apple-macosx26.0-debug.module" : {
       "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
-      "fileList" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/sources",
-      "importPath" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/.build/index-build/arm64-apple-macosx/debug/Modules",
+      "fileList" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/sources",
+      "importPath" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Modules",
       "inputs" : [
         {
           "kind" : "file",
-          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/NetworkSecurityHelper.swift"
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/Aggregation/PolicyEvaluator.swift"
         },
         {
           "kind" : "file",
-          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/RiskLevel.swift"
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/Aggregation/ScoreEngine.swift"
         },
         {
           "kind" : "file",
-          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/SecurityConfig.swift"
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/Aggregation/SignalAggregator.swift"
         },
         {
           "kind" : "file",
-          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/SecurityEvaluating.swift"
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/Modules/SecurityModule.swift"
         },
         {
           "kind" : "file",
-          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/SecurityEvaluator.swift"
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/NetworkSecurityHelper.swift"
         },
         {
           "kind" : "file",
-          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/SecurityFlag.swift"
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/RiskLevel.swift"
         },
         {
           "kind" : "file",
-          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/SecurityPolicy.swift"
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/SecurityConfig.swift"
         },
         {
           "kind" : "file",
-          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/SecurityReport.swift"
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/SecurityEvaluating.swift"
         },
         {
           "kind" : "file",
-          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/UISecurityHelper.swift"
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/SecurityEvaluator.swift"
         },
         {
           "kind" : "file",
-          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/.build/index-build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/SecurityFlag.swift"
         },
         {
           "kind" : "file",
-          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/ObjC/SecurityBridge.h"
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/SecurityPolicy.swift"
         },
         {
           "kind" : "file",
-          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/ObjC/string_vault.h"
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/SecurityReport.swift"
         },
         {
           "kind" : "file",
-          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/sources"
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/UISecurityHelper.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/ObjC/SecurityBridge.h"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/ObjC/string_vault.h"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/sources"
         }
       ],
       "isLibrary" : true,
       "moduleName" : "Sentinel",
-      "moduleOutputPath" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/.build/index-build/arm64-apple-macosx/debug/Modules/Sentinel.swiftmodule",
+      "moduleOutputPath" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Modules/Sentinel.swiftmodule",
       "objects" : [
-        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/NetworkSecurityHelper.swift.o",
-        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/RiskLevel.swift.o",
-        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/SecurityConfig.swift.o",
-        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/SecurityEvaluating.swift.o",
-        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/SecurityEvaluator.swift.o",
-        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/SecurityFlag.swift.o",
-        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/SecurityPolicy.swift.o",
-        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/SecurityReport.swift.o",
-        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/UISecurityHelper.swift.o"
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/PolicyEvaluator.swift.o",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/ScoreEngine.swift.o",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/SignalAggregator.swift.o",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/SecurityModule.swift.o",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/NetworkSecurityHelper.swift.o",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/RiskLevel.swift.o",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/SecurityConfig.swift.o",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/SecurityEvaluating.swift.o",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/SecurityEvaluator.swift.o",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/SecurityFlag.swift.o",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/SecurityPolicy.swift.o",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/SecurityReport.swift.o",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/UISecurityHelper.swift.o"
       ],
       "otherArguments" : [
         "-target",
@@ -102,18 +126,18 @@
         "-DDEBUG",
         "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
         "-Xcc",
-        "-fmodule-map-file=/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/.build/index-build/arm64-apple-macosx/debug/SentinelObjC.build/module.modulemap",
+        "-fmodule-map-file=/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelObjC.build/module.modulemap",
         "-Xcc",
         "-I",
         "-Xcc",
-        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/ObjC",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/ObjC",
         "-module-cache-path",
-        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/.build/index-build/arm64-apple-macosx/debug/ModuleCache",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/ModuleCache",
         "-parseable-output",
         "-parse-as-library",
         "-emit-objc-header",
         "-emit-objc-header-path",
-        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/include/Sentinel-Swift.h",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/include/Sentinel-Swift.h",
         "-swift-version",
         "5",
         "-Xfrontend",
@@ -156,26 +180,265 @@
         "-package-name",
         "ios"
       ],
-      "outputFileMapPath" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/output-file-map.json",
+      "outputFileMapPath" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/output-file-map.json",
       "outputs" : [
         {
           "kind" : "file",
-          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/.build/index-build/arm64-apple-macosx/debug/Modules/Sentinel.swiftmodule"
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Modules/Sentinel.swiftmodule"
         }
       ],
       "prepareForIndexing" : true,
       "sources" : [
-        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/NetworkSecurityHelper.swift",
-        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/RiskLevel.swift",
-        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/SecurityConfig.swift",
-        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/SecurityEvaluating.swift",
-        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/SecurityEvaluator.swift",
-        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/SecurityFlag.swift",
-        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/SecurityPolicy.swift",
-        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/SecurityReport.swift",
-        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/UISecurityHelper.swift"
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/Aggregation/PolicyEvaluator.swift",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/Aggregation/ScoreEngine.swift",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/Aggregation/SignalAggregator.swift",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/Modules/SecurityModule.swift",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/NetworkSecurityHelper.swift",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/RiskLevel.swift",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/SecurityConfig.swift",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/SecurityEvaluating.swift",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/SecurityEvaluator.swift",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/SecurityFlag.swift",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/SecurityPolicy.swift",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/SecurityReport.swift",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/UISecurityHelper.swift"
       ],
-      "tempsPath" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build",
+      "tempsPath" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.SentinelPackageTests-arm64-apple-macosx26.0-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelPackageTests.build/sources",
+      "importPath" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelPackageTests.derived/runner.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Modules/SentinelTests.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelPackageTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "SentinelPackageTests",
+      "moduleOutputPath" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Modules/SentinelPackageTests.swiftmodule",
+      "objects" : [
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelPackageTests.build/runner.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx10.13",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-Onone",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j14",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-Xcc",
+        "-fmodule-map-file=/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelObjC.build/module.modulemap",
+        "-Xcc",
+        "-I",
+        "-Xcc",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/ObjC",
+        "-module-cache-path",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelPackageTests.build/include/SentinelPackageTests-Swift.h",
+        "-Xfrontend",
+        "-experimental-lazy-typecheck",
+        "-Xfrontend",
+        "-experimental-skip-all-function-bodies",
+        "-Xfrontend",
+        "-experimental-allow-module-with-compiler-errors",
+        "-Xfrontend",
+        "-empty-abi-descriptor",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "ios"
+      ],
+      "outputFileMapPath" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelPackageTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Modules/SentinelPackageTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : true,
+      "sources" : [
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelPackageTests.derived/runner.swift"
+      ],
+      "tempsPath" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelPackageTests.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.SentinelTests-arm64-apple-macosx26.0-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/sources",
+      "importPath" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/SentinelTests/Aggregation/ScoreEngineTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/SentinelTests/Aggregation/SignalAggregatorTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/SentinelTests/SecurityConfigTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/SentinelTests/SecurityEvaluatorTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Modules/Sentinel.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "SentinelTests",
+      "moduleOutputPath" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Modules/SentinelTests.swiftmodule",
+      "objects" : [
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/ScoreEngineTests.swift.o",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/SignalAggregatorTests.swift.o",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/SecurityConfigTests.swift.o",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/SecurityEvaluatorTests.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-Onone",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j14",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-Xcc",
+        "-fmodule-map-file=/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelObjC.build/module.modulemap",
+        "-Xcc",
+        "-I",
+        "-Xcc",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/ObjC",
+        "-module-cache-path",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-swift-version",
+        "5",
+        "-Xfrontend",
+        "-experimental-lazy-typecheck",
+        "-Xfrontend",
+        "-experimental-skip-all-function-bodies",
+        "-Xfrontend",
+        "-experimental-allow-module-with-compiler-errors",
+        "-Xfrontend",
+        "-empty-abi-descriptor",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "ios"
+      ],
+      "outputFileMapPath" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Modules/SentinelTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : true,
+      "sources" : [
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/SentinelTests/Aggregation/ScoreEngineTests.swift",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/SentinelTests/Aggregation/SignalAggregatorTests.swift",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/SentinelTests/SecurityConfigTests.swift",
+        "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/SentinelTests/SecurityEvaluatorTests.swift"
+      ],
+      "tempsPath" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build",
       "wholeModuleOptimization" : false
     }
   },
@@ -190,17 +453,21 @@
       "-package-name",
       "ios",
       "-c",
-      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/NetworkSecurityHelper.swift",
-      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/RiskLevel.swift",
-      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/SecurityConfig.swift",
-      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/SecurityEvaluating.swift",
-      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/SecurityEvaluator.swift",
-      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/SecurityFlag.swift",
-      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/SecurityPolicy.swift",
-      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/SecurityReport.swift",
-      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/UISecurityHelper.swift",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/Aggregation/PolicyEvaluator.swift",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/Aggregation/ScoreEngine.swift",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/Aggregation/SignalAggregator.swift",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/Modules/SecurityModule.swift",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/NetworkSecurityHelper.swift",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/RiskLevel.swift",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/SecurityConfig.swift",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/SecurityEvaluating.swift",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/SecurityEvaluator.swift",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/SecurityFlag.swift",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/SecurityPolicy.swift",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/SecurityReport.swift",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/UISecurityHelper.swift",
       "-I",
-      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/.build/index-build/arm64-apple-macosx/debug/Modules",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Modules",
       "-target",
       "arm64-apple-macosx10.13",
       "-incremental",
@@ -213,18 +480,176 @@
       "-DDEBUG",
       "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
       "-Xcc",
-      "-fmodule-map-file=/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/.build/index-build/arm64-apple-macosx/debug/SentinelObjC.build/module.modulemap",
+      "-fmodule-map-file=/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelObjC.build/module.modulemap",
       "-Xcc",
       "-I",
       "-Xcc",
-      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/ObjC",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/ObjC",
       "-module-cache-path",
-      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/.build/index-build/arm64-apple-macosx/debug/ModuleCache",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/ModuleCache",
       "-parseable-output",
       "-parse-as-library",
       "-emit-objc-header",
       "-emit-objc-header-path",
-      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/include/Sentinel-Swift.h",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/include/Sentinel-Swift.h",
+      "-swift-version",
+      "5",
+      "-Xfrontend",
+      "-experimental-lazy-typecheck",
+      "-Xfrontend",
+      "-experimental-skip-all-function-bodies",
+      "-Xfrontend",
+      "-experimental-allow-module-with-compiler-errors",
+      "-Xfrontend",
+      "-empty-abi-descriptor",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "ios",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "SentinelPackageTests" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "SentinelPackageTests",
+      "-package-name",
+      "ios",
+      "-c",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelPackageTests.derived/runner.swift",
+      "-I",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx10.13",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-Onone",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j14",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-Xcc",
+      "-fmodule-map-file=/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelObjC.build/module.modulemap",
+      "-Xcc",
+      "-I",
+      "-Xcc",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/ObjC",
+      "-module-cache-path",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelPackageTests.build/include/SentinelPackageTests-Swift.h",
+      "-Xfrontend",
+      "-experimental-lazy-typecheck",
+      "-Xfrontend",
+      "-experimental-skip-all-function-bodies",
+      "-Xfrontend",
+      "-experimental-allow-module-with-compiler-errors",
+      "-Xfrontend",
+      "-empty-abi-descriptor",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "ios",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "SentinelTests" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "SentinelTests",
+      "-package-name",
+      "ios",
+      "-c",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/SentinelTests/Aggregation/ScoreEngineTests.swift",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/SentinelTests/Aggregation/SignalAggregatorTests.swift",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/SentinelTests/SecurityConfigTests.swift",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/SentinelTests/SecurityEvaluatorTests.swift",
+      "-I",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-Onone",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j14",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-Xcc",
+      "-fmodule-map-file=/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelObjC.build/module.modulemap",
+      "-Xcc",
+      "-I",
+      "-Xcc",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/ObjC",
+      "-module-cache-path",
+      "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
       "-swift-version",
       "5",
       "-Xfrontend",
@@ -276,6 +701,15 @@
     ],
     "SentinelObjC" : [
 
+    ],
+    "SentinelPackageTests" : [
+      "SentinelTests",
+      "Sentinel",
+      "SentinelObjC"
+    ],
+    "SentinelTests" : [
+      "Sentinel",
+      "SentinelObjC"
     ]
   },
   "testDiscoveryCommands" : {
@@ -290,7 +724,7 @@
     }
   },
   "writeCommands" : {
-    "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/sources" : {
+    "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/sources" : {
       "alwaysOutOfDate" : false,
       "inputs" : [
         {
@@ -299,44 +733,100 @@
         },
         {
           "kind" : "file",
-          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/NetworkSecurityHelper.swift"
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/Aggregation/PolicyEvaluator.swift"
         },
         {
           "kind" : "file",
-          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/RiskLevel.swift"
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/Aggregation/ScoreEngine.swift"
         },
         {
           "kind" : "file",
-          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/SecurityConfig.swift"
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/Aggregation/SignalAggregator.swift"
         },
         {
           "kind" : "file",
-          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/SecurityEvaluating.swift"
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/Modules/SecurityModule.swift"
         },
         {
           "kind" : "file",
-          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/SecurityEvaluator.swift"
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/NetworkSecurityHelper.swift"
         },
         {
           "kind" : "file",
-          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/SecurityFlag.swift"
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/RiskLevel.swift"
         },
         {
           "kind" : "file",
-          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/SecurityPolicy.swift"
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/SecurityConfig.swift"
         },
         {
           "kind" : "file",
-          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/SecurityReport.swift"
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/SecurityEvaluating.swift"
         },
         {
           "kind" : "file",
-          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/Sentinel/Sources/Swift/UISecurityHelper.swift"
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/SecurityEvaluator.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/SecurityFlag.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/SecurityPolicy.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/SecurityReport.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/Sentinel/Sources/Swift/UISecurityHelper.swift"
         }
       ],
-      "outputFilePath" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/sources"
+      "outputFilePath" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/Sentinel.build/sources"
     },
-    "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/.build/index-build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt" : {
+    "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelPackageTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelPackageTests.derived/runner.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelPackageTests.build/sources"
+    },
+    "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/SentinelTests/Aggregation/ScoreEngineTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/SentinelTests/Aggregation/SignalAggregatorTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/SentinelTests/SecurityConfigTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/SentinelTests/SecurityEvaluatorTests.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/SentinelTests.build/sources"
+    },
+    "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt" : {
       "alwaysOutOfDate" : true,
       "inputs" : [
         {
@@ -348,7 +838,7 @@
           "name" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
         }
       ],
-      "outputFilePath" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-0-foundation/ios/.build/index-build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+      "outputFilePath" : "/Users/rjouvet/Dev/privacy-lib/.worktrees/phase-1-mvp/ios/.build/index-build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
     }
   }
 }
