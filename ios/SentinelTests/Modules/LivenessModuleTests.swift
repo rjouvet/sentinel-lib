@@ -42,9 +42,8 @@ final class LivenessModuleTests: XCTestCase {
         let evaluator = SecurityEvaluator(config: config)
         let pixelBuffer = makeBlackPixelBuffer(width: 112, height: 112)!
         let flags = await evaluator.evaluateLiveness(pixelBuffer)
-        // Either livenessCheckFailed (no face) or empty if model load also fails — both are valid
-        // The key invariant: no crash
-        XCTAssertNotNil(flags)
+        XCTAssertTrue(flags.contains(.livenessCheckFailed),
+            "Black frame has no face — should return livenessCheckFailed before reaching model load")
     }
 
     func test_faceCropPreprocessor_returns_nil_for_black_frame() {

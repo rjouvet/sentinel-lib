@@ -17,6 +17,7 @@ public final class SecurityEvaluator: SecurityEvaluating {
     internal var captureSamples: [(x: Double, y: Double, z: Double)] = []  // protected by sampleLock (internal for tests)
     // S-031: face centroid buffer for video injection correlation (protected by sampleLock)
     internal var faceCentroids: [(cx: Double, cy: Double)] = []
+    private var livenessEngine: LivenessInferenceEngine?
     private let sampleLock = NSLock()
     private lazy var captureMotionManager = CMMotionManager()  // single instance, reused
     private var autoStopWorkItem: DispatchWorkItem?   // protected by sampleLock
@@ -222,7 +223,10 @@ public final class SecurityEvaluator: SecurityEvaluating {
         guard let cropped = preprocessor.detectAndCrop(pixelBuffer) else {
             return [.livenessCheckFailed]
         }
-        guard let engine = try? LivenessInferenceEngine(modelURL: modelURL) else {
+        if livenessEngine == nil {
+            livenessEngine = try? LivenessInferenceEngine(modelURL: modelURL)
+        }
+        guard let engine = livenessEngine else {
             return [.livenessCheckFailed]
         }
         let score = await engine.runInference(pixelBuffer: cropped)

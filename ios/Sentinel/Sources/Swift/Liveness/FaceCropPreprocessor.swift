@@ -6,6 +6,8 @@ import CoreImage
 /// Returns nil if no face is detected.
 internal struct FaceCropPreprocessor {
 
+    private static let ciContext = CIContext()
+
     func detectAndCrop(_ pixelBuffer: CVPixelBuffer) -> CVPixelBuffer? {
         let request = VNDetectFaceRectanglesRequest()
         let handler = VNImageRequestHandler(cvPixelBuffer: pixelBuffer, options: [:])
@@ -33,13 +35,16 @@ internal struct FaceCropPreprocessor {
             scaleX: 112 / cropRect.width,
             y: 112 / cropRect.height
         ))
+        let translated = scaled.transformed(by: CGAffineTransform(
+            translationX: -scaled.extent.origin.x,
+            y: -scaled.extent.origin.y
+        ))
 
-        let context = CIContext()
         var outputBuffer: CVPixelBuffer?
         CVPixelBufferCreate(kCFAllocatorDefault, 112, 112,
                             kCVPixelFormatType_32BGRA, nil, &outputBuffer)
         guard let output = outputBuffer else { return nil }
-        context.render(scaled, to: output)
+        FaceCropPreprocessor.ciContext.render(translated, to: output)
         return output
     }
 }
