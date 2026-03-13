@@ -29,4 +29,20 @@ interface SecurityEvaluatorContract {
      * @throws IllegalStateException in debug builds if called without a prior [startCaptureWindow].
      */
     fun stopCaptureWindow(): Set<SecurityFlag>
+
+    /**
+     * Submit a camera frame for face motion analysis during a capture window.
+     * Must be called between [startCaptureWindow] and [stopCaptureWindow].
+     * Frames submitted outside a capture window are silently ignored.
+     *
+     * @param bitmap The camera frame as a [android.graphics.Bitmap].
+     */
+    fun submitFrame(bitmap: android.graphics.Bitmap)
+
+    /**
+     * Release resources held by this evaluator (e.g. MLKit face detector).
+     * Call this when the evaluator will no longer be used, typically in
+     * Activity.onDestroy() or ViewModel.onCleared().
+     */
+    fun release()
 }

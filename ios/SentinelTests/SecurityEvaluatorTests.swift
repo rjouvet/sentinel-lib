@@ -43,8 +43,19 @@ final class SecurityEvaluatorTests: XCTestCase {
         XCTAssertFalse(report.isBlocked(by: criticalPolicy))
     }
 
-    func testEvaluateReturnsLowRiskStub() async {
-        let evaluator = SecurityEvaluator()
+    func testEvaluateWithAllChecksDisabledReturnsLowRisk() async {
+        // All module checks disabled — evaluate() must return a clean report regardless of environment.
+        let config = SecurityConfig(
+            enableJailbreakCheck: false,
+            enableSimulatorCheck: false,
+            enableTamperCheck: false,
+            enableCameraCheck: false,
+            enableNetworkCheck: false,
+            enableScreenCheck: false,
+            enableSensorCheck: false,
+            enableAttestation: false
+        )
+        let evaluator = SecurityEvaluator(config: config)
         let report = await evaluator.evaluate()
         XCTAssertEqual(report.level, .low)
         XCTAssertEqual(report.score, 0)

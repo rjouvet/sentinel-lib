@@ -20,4 +20,10 @@ public protocol SecurityEvaluating {
     /// Signal the end of a capture window. Returns sensor-derived flags.
     /// Must be called from the same thread/actor as startCaptureWindow().
     func stopCaptureWindow() -> Set<SecurityFlag>
+
+    /// Submit a camera frame for face motion analysis during a capture window.
+    /// Must be called between startCaptureWindow() and stopCaptureWindow().
+    /// Frames submitted outside a capture window are silently ignored.
+    /// - Parameter pixelBuffer: The camera frame as a CVPixelBuffer from AVCaptureVideoDataOutput.
+    func submitFrame(_ pixelBuffer: CVPixelBuffer)
 }

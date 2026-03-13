@@ -52,3 +52,6 @@ static constexpr auto OBF_LSPOSED        = OBFSTR("LSPosed");
 // Anti-debug indicator strings (S-013)
 static constexpr auto OBF_PROC_STATUS  = OBFSTR("/proc/self/status");
 static constexpr auto OBF_TRACER_PID   = OBFSTR("TracerPid:");
+
+// Bootloader state property (S-034)
+static constexpr auto OBF_VERIFIED_BOOT_STATE = OBFSTR("ro.boot.verifiedbootstate");

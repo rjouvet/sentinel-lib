@@ -7,7 +7,8 @@ internal object PolicyEvaluator {
 
     fun evaluate(
         rawFlags: Set<io.idnow.sentinel.SecurityFlag>,
-        policy: SecurityPolicy
+        policy: SecurityPolicy,
+        attestationToken: String? = null
     ): SecurityReport {
         // Remove ignored flags before scoring
         val activeFlags = rawFlags - policy.ignoredFlags
@@ -18,7 +19,7 @@ internal object PolicyEvaluator {
             level = level,
             score = score,
             flags = activeFlags,
-            attestationToken = null,
+            attestationToken = attestationToken,
             timestampMs = System.currentTimeMillis()
         )
     }

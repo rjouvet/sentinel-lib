@@ -42,6 +42,10 @@ dependencies {
     compileOnly("androidx.core:core-ktx:1.13.1")
     // OkHttp for NetworkSecurityHelper — compileOnly; host SDK provides runtime dep
     compileOnly("com.squareup.okhttp3:okhttp:4.12.0")
+    // Play Integrity API for S-035 attestation — compileOnly; host app provides runtime dep
+    compileOnly("com.google.android.play:integrity:1.4.0")
+    // MLKit face detection for S-031 video injection correlation — compileOnly; host SDK provides runtime dep
+    compileOnly("com.google.mlkit:face-detection:16.1.7")
     // Coroutines for suspend functions
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
 

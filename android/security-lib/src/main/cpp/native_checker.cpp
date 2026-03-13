@@ -274,7 +274,13 @@ Java_io_idnow_sentinel_bridge_AndroidBridge_checkXposed(JNIEnv*, jobject) {
 
 JNIEXPORT jstring JNICALL
 Java_io_idnow_sentinel_bridge_AndroidBridge_checkBootloaderState(JNIEnv* env, jobject) {
-    return env->NewStringUTF("green"); // Stub — S-034
+    char buf[PROP_VALUE_MAX];
+    char propName[64];
+    DEOBFSTR(OBF_VERIFIED_BOOT_STATE, propName);
+    if (__system_property_get(propName, buf) > 0) {
+        return env->NewStringUTF(buf);
+    }
+    return env->NewStringUTF("unknown");
 }
 
 } // extern "C"

@@ -42,6 +42,22 @@ internal class DeviceIntegrityModule(
         val debuggerResult = AndroidBridge.checkDebugger()
         if (debuggerResult != 0) flags.add(SecurityFlag.DEBUGGER_ATTACHED)
 
+        // USB / wireless ADB debugging (S-032)
+        if (isUsbDebuggingEnabled()) {
+            flags.add(SecurityFlag.USB_DEBUGGING_ENABLED)
+        }
+
+        // Development build detection (S-033)
+        if (isDevelopmentBuild()) {
+            flags.add(SecurityFlag.DEVELOPMENT_BUILD)
+        }
+
+        // Bootloader unlock detection (S-034)
+        val bootState = AndroidBridge.checkBootloaderState()
+        if (bootState != "green") {
+            flags.add(SecurityFlag.BOOTLOADER_UNLOCKED)
+        }
+
         if (config.enableTamperCheck && config.expectedSignatureSha256 != null) {
             if (!isSignatureValid(config.expectedSignatureSha256)) {
                 flags.add(SecurityFlag.APP_TAMPERED)
@@ -94,6 +110,22 @@ internal class DeviceIntegrityModule(
         if (classPath.contains("XposedBridge")) return true
 
         return false
+    }
+
+    private fun isUsbDebuggingEnabled(): Boolean {
+        return android.provider.Settings.Global.getInt(
+            context.contentResolver,
+            android.provider.Settings.Global.ADB_ENABLED,
+            0
+        ) == 1 || android.provider.Settings.Global.getInt(
+            context.contentResolver,
+            "adb_wifi_enabled",
+            0
+        ) == 1
+    }
+
+    private fun isDevelopmentBuild(): Boolean {
+        return android.os.Build.TYPE == "userdebug" || android.os.Build.TYPE == "eng"
     }
 
     private fun isBuildEmulator(): Boolean {

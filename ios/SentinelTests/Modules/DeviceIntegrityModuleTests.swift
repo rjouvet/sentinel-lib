@@ -1,4 +1,5 @@
 import XCTest
+import SentinelObjC
 @testable import Sentinel
 
 // MARK: - Test double protocol for C bridge

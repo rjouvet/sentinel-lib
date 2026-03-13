@@ -25,7 +25,7 @@ internal class SignalAggregator(private val modules: List<SecurityModule>) {
 
     private suspend fun runModule(module: SecurityModule): Set<SecurityFlag> {
         return try {
-            withTimeout(MODULE_TIMEOUT_MS) {
+            withTimeout(module.timeoutMs) {
                 module.check()
             }
         } catch (e: Exception) {
@@ -39,6 +39,5 @@ internal class SignalAggregator(private val modules: List<SecurityModule>) {
 
     companion object {
         private const val TAG = "Sentinel/SignalAggregator"
-        private const val MODULE_TIMEOUT_MS = 150L
     }
 }

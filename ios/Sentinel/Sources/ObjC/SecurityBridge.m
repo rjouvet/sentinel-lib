@@ -4,7 +4,9 @@
 #include <sys/stat.h>
 #include <sys/sysctl.h>
 #include <sys/types.h>
+#if !TARGET_OS_SIMULATOR
 #include <sys/ptrace.h>
+#endif
 #include <unistd.h>
 #include <stdio.h>
 #include <dlfcn.h>

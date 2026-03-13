@@ -1,5 +1,6 @@
 import Foundation
 import Security
+import SentinelObjC
 
 /// Internal module that detects device integrity violations (jailbreak, simulator,
 /// tamper, hooking frameworks, debugger).

@@ -16,12 +16,14 @@ class DeviceIntegrityModuleTest {
 
     private val mockContext = mockk<android.content.Context>(relaxed = true)
     private val mockPackageManager = mockk<android.content.pm.PackageManager>(relaxed = true)
+    private val mockContentResolver = mockk<android.content.ContentResolver>(relaxed = true)
 
     @Before
     fun setUp() {
         mockkObject(io.idnow.sentinel.bridge.AndroidBridge)
         every { mockContext.packageManager } returns mockPackageManager
         every { mockContext.packageName } returns "io.idnow.sentinel.test"
+        every { mockContext.contentResolver } returns mockContentResolver
     }
 
     @After
@@ -36,6 +38,7 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkBootloaderState() } returns "green"
         val module = DeviceIntegrityModule(SecurityConfig(), mockContext)
         val flags = module.check()
         assertTrue(SecurityFlag.DEVICE_ROOTED in flags)
@@ -48,6 +51,7 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkBootloaderState() } returns "green"
         val module = DeviceIntegrityModule(SecurityConfig(), mockContext)
         val flags = module.check()
         assertFalse(SecurityFlag.DEVICE_ROOTED in flags)
@@ -82,6 +86,7 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkBootloaderState() } returns "green"
         val module = DeviceIntegrityModule(SecurityConfig(enableRootCheck = false, enableEmulatorCheck = true, enableTamperCheck = false), mockContext)
         val flags = module.check()
         assertTrue(SecurityFlag.DEVICE_EMULATOR in flags)
@@ -92,6 +97,7 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkBootloaderState() } returns "green"
         val module = DeviceIntegrityModule(SecurityConfig(
             enableRootCheck = false,
             enableEmulatorCheck = false,
@@ -108,6 +114,7 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 1
         every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkBootloaderState() } returns "green"
         val module = DeviceIntegrityModule(SecurityConfig(), mockContext)
         val flags = module.check()
         assertTrue(SecurityFlag.FRIDA_DETECTED in flags)
@@ -120,6 +127,7 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkBootloaderState() } returns "green"
         val module = DeviceIntegrityModule(SecurityConfig(), mockContext)
         val flags = module.check()
         assertFalse(SecurityFlag.FRIDA_DETECTED in flags)
@@ -132,6 +140,7 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 1
         every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkBootloaderState() } returns "green"
         val module = DeviceIntegrityModule(SecurityConfig(), mockContext)
         val flags = module.check()
         assertTrue(SecurityFlag.XPOSED_DETECTED in flags)
@@ -144,6 +153,7 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkBootloaderState() } returns "green"
         val module = DeviceIntegrityModule(SecurityConfig(), mockContext)
         val flags = module.check()
         assertFalse(SecurityFlag.XPOSED_DETECTED in flags)
@@ -156,6 +166,7 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkBootloaderState() } returns "green"
 
         val originalClassPath = System.getProperty("java.class.path") ?: ""
         System.setProperty("java.class.path", "/data/app/XposedBridge.jar:$originalClassPath")
@@ -175,6 +186,7 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 1
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkBootloaderState() } returns "green"
         val module = DeviceIntegrityModule(SecurityConfig(), mockContext)
         val flags = module.check()
         assertTrue(SecurityFlag.DEBUGGER_ATTACHED in flags)
@@ -190,6 +202,7 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkBootloaderState() } returns "green"
         val module = DeviceIntegrityModule(SecurityConfig(), mockContext)
         val flags = module.check()
         assertFalse(SecurityFlag.DEBUGGER_ATTACHED in flags)
@@ -202,6 +215,7 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkBootloaderState() } returns "green"
 
         // SHA-256 of "test_cert_bytes" in base64
         val certBytes = "test_cert_bytes".toByteArray()
@@ -231,6 +245,7 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkBootloaderState() } returns "green"
 
         val mockSig = mockk<android.content.pm.Signature>()
         every { mockSig.toByteArray() } returns "attacker_cert".toByteArray()
@@ -254,6 +269,7 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkBootloaderState() } returns "green"
         val config = SecurityConfig(enableTamperCheck = true, expectedSignatureSha256 = null)
         val module = DeviceIntegrityModule(config, mockContext)
         val flags = module.check()
@@ -267,6 +283,7 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkBootloaderState() } returns "green"
 
         every {
             mockPackageManager.getPackageInfo(
@@ -279,5 +296,57 @@ class DeviceIntegrityModuleTest {
         val module = DeviceIntegrityModule(config, mockContext)
         val flags = module.check()
         assertTrue(SecurityFlag.APP_TAMPERED in flags)
+    }
+
+    @Test
+    fun `USB debugging disabled returns no USB_DEBUGGING_ENABLED flag`() = runTest {
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkRoot() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkEmulator() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkBootloaderState() } returns "green"
+        val module = DeviceIntegrityModule(SecurityConfig(), mockContext)
+        val flags = module.check()
+        assertFalse(SecurityFlag.USB_DEBUGGING_ENABLED in flags)
+    }
+
+    @Test
+    fun `development build not detected on test build returns no DEVELOPMENT_BUILD flag`() = runTest {
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkRoot() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkEmulator() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkBootloaderState() } returns "green"
+        val module = DeviceIntegrityModule(SecurityConfig(), mockContext)
+        val flags = module.check()
+        assertFalse(SecurityFlag.DEVELOPMENT_BUILD in flags)
+    }
+
+    @Test
+    fun `bootloader unlocked returns BOOTLOADER_UNLOCKED flag`() = runTest {
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkRoot() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkEmulator() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkBootloaderState() } returns "orange"
+        val module = DeviceIntegrityModule(SecurityConfig(), mockContext)
+        val flags = module.check()
+        assertTrue(SecurityFlag.BOOTLOADER_UNLOCKED in flags)
+    }
+
+    @Test
+    fun `bootloader green returns no BOOTLOADER_UNLOCKED flag`() = runTest {
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkRoot() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkEmulator() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkBootloaderState() } returns "green"
+        val module = DeviceIntegrityModule(SecurityConfig(), mockContext)
+        val flags = module.check()
+        assertFalse(SecurityFlag.BOOTLOADER_UNLOCKED in flags)
     }
 }

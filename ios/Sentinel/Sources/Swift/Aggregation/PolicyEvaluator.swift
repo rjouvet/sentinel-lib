@@ -4,7 +4,8 @@ internal enum PolicyEvaluator {
 
     static func evaluate(
         rawFlags: Set<SecurityFlag>,
-        policy: SecurityPolicy
+        policy: SecurityPolicy,
+        attestationToken: Data? = nil
     ) -> SecurityReport {
         // Remove ignored flags before scoring
         let activeFlags = rawFlags.subtracting(policy.ignoredFlags)
@@ -14,7 +15,7 @@ internal enum PolicyEvaluator {
             level: level,
             score: score,
             flags: activeFlags,
-            attestationToken: nil,
+            attestationToken: attestationToken,
             timestamp: Date()
         )
     }
