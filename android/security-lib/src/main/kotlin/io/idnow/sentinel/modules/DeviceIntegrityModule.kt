@@ -5,7 +5,8 @@ import io.idnow.sentinel.SecurityFlag
 import io.idnow.sentinel.bridge.AndroidBridge
 
 internal class DeviceIntegrityModule(
-    private val config: SecurityConfig
+    private val config: SecurityConfig,
+    private val context: android.content.Context
 ) : SecurityModule {
 
     override val moduleId = "device_integrity"
@@ -41,9 +42,44 @@ internal class DeviceIntegrityModule(
         val debuggerResult = AndroidBridge.checkDebugger()
         if (debuggerResult != 0) flags.add(SecurityFlag.DEBUGGER_ATTACHED)
 
-        // Tamper (S-014) added in later stories
+        if (config.enableTamperCheck && config.expectedSignatureSha256 != null) {
+            if (!isSignatureValid(config.expectedSignatureSha256)) {
+                flags.add(SecurityFlag.APP_TAMPERED)
+            }
+        }
 
         return flags
+    }
+
+    @Suppress("DEPRECATION")
+    private fun isSignatureValid(expectedSha256: String): Boolean {
+        return try {
+            val pm = context.packageManager
+            val packageName = context.packageName
+
+            // API 28+: use GET_SIGNING_CERTIFICATES
+            // API 26-27: fall back to deprecated GET_SIGNATURES
+            val signatures = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
+                pm.getPackageInfo(packageName, android.content.pm.PackageManager.GET_SIGNING_CERTIFICATES)
+                    .signingInfo
+                    ?.apkContentsSigners
+                    ?: emptyArray()
+            } else {
+                pm.getPackageInfo(packageName, android.content.pm.PackageManager.GET_SIGNATURES)
+                    .signatures
+                    ?: emptyArray()
+            }
+
+            val md = java.security.MessageDigest.getInstance("SHA-256")
+            signatures.any { sig ->
+                val hash = md.digest(sig.toByteArray())
+                val encoded = android.util.Base64.encodeToString(hash, android.util.Base64.NO_WRAP)
+                encoded == expectedSha256
+            }
+        } catch (e: Exception) {
+            // On any error, assume invalid rather than silently passing
+            false
+        }
     }
 
     private fun detectXposedKotlin(): Boolean {

@@ -3,6 +3,7 @@ package io.idnow.sentinel.modules
 import io.idnow.sentinel.SecurityConfig
 import io.idnow.sentinel.SecurityFlag
 import io.mockk.every
+import io.mockk.mockk
 import io.mockk.mockkObject
 import io.mockk.unmockkObject
 import kotlinx.coroutines.test.runTest
@@ -13,9 +14,14 @@ import org.junit.Test
 
 class DeviceIntegrityModuleTest {
 
+    private val mockContext = mockk<android.content.Context>(relaxed = true)
+    private val mockPackageManager = mockk<android.content.pm.PackageManager>(relaxed = true)
+
     @Before
     fun setUp() {
         mockkObject(io.idnow.sentinel.bridge.AndroidBridge)
+        every { mockContext.packageManager } returns mockPackageManager
+        every { mockContext.packageName } returns "io.idnow.sentinel.test"
     }
 
     @After
@@ -30,7 +36,7 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
-        val module = DeviceIntegrityModule(SecurityConfig())
+        val module = DeviceIntegrityModule(SecurityConfig(), mockContext)
         val flags = module.check()
         assertTrue(SecurityFlag.DEVICE_ROOTED in flags)
     }
@@ -42,7 +48,7 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
-        val module = DeviceIntegrityModule(SecurityConfig())
+        val module = DeviceIntegrityModule(SecurityConfig(), mockContext)
         val flags = module.check()
         assertFalse(SecurityFlag.DEVICE_ROOTED in flags)
     }
@@ -54,7 +60,7 @@ class DeviceIntegrityModuleTest {
             enableEmulatorCheck = false,
             enableTamperCheck = false
         )
-        val module = DeviceIntegrityModule(config)
+        val module = DeviceIntegrityModule(config, mockContext)
         assertFalse(module.isEnabled)
     }
 
@@ -65,7 +71,7 @@ class DeviceIntegrityModuleTest {
             enableEmulatorCheck = false,
             enableTamperCheck = false
         )
-        val module = DeviceIntegrityModule(config)
+        val module = DeviceIntegrityModule(config, mockContext)
         assertTrue(module.isEnabled)
     }
 
@@ -76,7 +82,7 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
-        val module = DeviceIntegrityModule(SecurityConfig(enableRootCheck = false, enableEmulatorCheck = true, enableTamperCheck = false))
+        val module = DeviceIntegrityModule(SecurityConfig(enableRootCheck = false, enableEmulatorCheck = true, enableTamperCheck = false), mockContext)
         val flags = module.check()
         assertTrue(SecurityFlag.DEVICE_EMULATOR in flags)
     }
@@ -90,7 +96,7 @@ class DeviceIntegrityModuleTest {
             enableRootCheck = false,
             enableEmulatorCheck = false,
             enableTamperCheck = false
-        ))
+        ), mockContext)
         val flags = module.check()
         assertFalse(SecurityFlag.DEVICE_EMULATOR in flags)
     }
@@ -102,7 +108,7 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 1
         every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
-        val module = DeviceIntegrityModule(SecurityConfig())
+        val module = DeviceIntegrityModule(SecurityConfig(), mockContext)
         val flags = module.check()
         assertTrue(SecurityFlag.FRIDA_DETECTED in flags)
     }
@@ -114,7 +120,7 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
-        val module = DeviceIntegrityModule(SecurityConfig())
+        val module = DeviceIntegrityModule(SecurityConfig(), mockContext)
         val flags = module.check()
         assertFalse(SecurityFlag.FRIDA_DETECTED in flags)
     }
@@ -126,7 +132,7 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 1
         every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
-        val module = DeviceIntegrityModule(SecurityConfig())
+        val module = DeviceIntegrityModule(SecurityConfig(), mockContext)
         val flags = module.check()
         assertTrue(SecurityFlag.XPOSED_DETECTED in flags)
     }
@@ -138,7 +144,7 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
-        val module = DeviceIntegrityModule(SecurityConfig())
+        val module = DeviceIntegrityModule(SecurityConfig(), mockContext)
         val flags = module.check()
         assertFalse(SecurityFlag.XPOSED_DETECTED in flags)
     }
@@ -154,7 +160,7 @@ class DeviceIntegrityModuleTest {
         val originalClassPath = System.getProperty("java.class.path") ?: ""
         System.setProperty("java.class.path", "/data/app/XposedBridge.jar:$originalClassPath")
         try {
-            val module = DeviceIntegrityModule(SecurityConfig())
+            val module = DeviceIntegrityModule(SecurityConfig(), mockContext)
             val flags = module.check()
             assertTrue(SecurityFlag.XPOSED_DETECTED in flags)
         } finally {
@@ -169,7 +175,7 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 1
-        val module = DeviceIntegrityModule(SecurityConfig())
+        val module = DeviceIntegrityModule(SecurityConfig(), mockContext)
         val flags = module.check()
         assertTrue(SecurityFlag.DEBUGGER_ATTACHED in flags)
         assertFalse(SecurityFlag.FRIDA_DETECTED in flags)
@@ -184,8 +190,73 @@ class DeviceIntegrityModuleTest {
         every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
         every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
-        val module = DeviceIntegrityModule(SecurityConfig())
+        val module = DeviceIntegrityModule(SecurityConfig(), mockContext)
         val flags = module.check()
         assertFalse(SecurityFlag.DEBUGGER_ATTACHED in flags)
+    }
+
+    @Test
+    fun `valid signature returns no APP_TAMPERED flag`() = runTest {
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkRoot() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkEmulator() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
+
+        // SHA-256 of "test_cert_bytes" in base64
+        val certBytes = "test_cert_bytes".toByteArray()
+        val md = java.security.MessageDigest.getInstance("SHA-256")
+        val expectedHash = java.util.Base64.getEncoder().encodeToString(md.digest(certBytes))
+
+        val mockSig = mockk<android.content.pm.Signature>()
+        every { mockSig.toByteArray() } returns certBytes
+
+        // API 28+ path
+        val mockSigningInfo = mockk<android.content.pm.SigningInfo>()
+        every { mockSigningInfo.apkContentsSigners } returns arrayOf(mockSig)
+        val mockPkgInfo = mockk<android.content.pm.PackageInfo>()
+        every { mockPkgInfo.signingInfo } returns mockSigningInfo
+        every { mockPackageManager.getPackageInfo("io.idnow.sentinel.test", android.content.pm.PackageManager.GET_SIGNING_CERTIFICATES) } returns mockPkgInfo
+
+        val config = SecurityConfig(enableTamperCheck = true, expectedSignatureSha256 = expectedHash)
+        val module = DeviceIntegrityModule(config, mockContext)
+        val flags = module.check()
+        assertFalse(SecurityFlag.APP_TAMPERED in flags)
+    }
+
+    @Test
+    fun `mismatched signature returns APP_TAMPERED flag`() = runTest {
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkRoot() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkEmulator() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
+
+        val mockSig = mockk<android.content.pm.Signature>()
+        every { mockSig.toByteArray() } returns "attacker_cert".toByteArray()
+
+        val mockSigningInfo = mockk<android.content.pm.SigningInfo>()
+        every { mockSigningInfo.apkContentsSigners } returns arrayOf(mockSig)
+        val mockPkgInfo = mockk<android.content.pm.PackageInfo>()
+        every { mockPkgInfo.signingInfo } returns mockSigningInfo
+        every { mockPackageManager.getPackageInfo("io.idnow.sentinel.test", android.content.pm.PackageManager.GET_SIGNING_CERTIFICATES) } returns mockPkgInfo
+
+        val config = SecurityConfig(enableTamperCheck = true, expectedSignatureSha256 = "expectedButDifferentHash==")
+        val module = DeviceIntegrityModule(config, mockContext)
+        val flags = module.check()
+        assertTrue(SecurityFlag.APP_TAMPERED in flags)
+    }
+
+    @Test
+    fun `null expectedSignatureSha256 skips tamper check`() = runTest {
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkRoot() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkEmulator() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkFrida() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkXposed() } returns 0
+        every { io.idnow.sentinel.bridge.AndroidBridge.checkDebugger() } returns 0
+        val config = SecurityConfig(enableTamperCheck = true, expectedSignatureSha256 = null)
+        val module = DeviceIntegrityModule(config, mockContext)
+        val flags = module.check()
+        assertFalse(SecurityFlag.APP_TAMPERED in flags)
     }
 }

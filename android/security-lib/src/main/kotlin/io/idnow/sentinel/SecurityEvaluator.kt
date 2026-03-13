@@ -42,7 +42,7 @@ class SecurityEvaluator(
      */
     private fun buildModuleList(): List<SecurityModule> {
         return listOf(
-            DeviceIntegrityModule(config)
+            DeviceIntegrityModule(config, context)
             // Additional modules registered story by story
         )
     }
