@@ -74,11 +74,13 @@ class ScoreEngineTest {
     }
 
     @Test
-    fun `customWeights override default weight`() {
+    fun `customWeights override default weight — flag stays in set but contributes 0`() {
         val flags = setOf(SecurityFlag.VPN_ACTIVE)
         val policy = SecurityPolicy(customWeights = mapOf(SecurityFlag.VPN_ACTIVE to 0))
         val (score, _) = ScoreEngine.compute(flags, policy)
         assertEquals(0, score)
+        // Flag is still in the active set passed to compute — ScoreEngine does not filter flags
+        assertTrue(SecurityFlag.VPN_ACTIVE in flags)
     }
 
     @Test

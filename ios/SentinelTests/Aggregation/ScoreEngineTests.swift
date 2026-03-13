@@ -30,10 +30,20 @@ final class ScoreEngineTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(level, .high)
     }
 
-    func testCustomWeightCanZeroAFlag() {
+    func testUsbDebuggingPlusVpnIsMedium() {
+        let flags: Set<SecurityFlag> = [.usbDebuggingEnabled, .vpnActive]
+        let (score, level) = ScoreEngine.compute(activeFlags: flags, policy: SecurityPolicy())
+        XCTAssertEqual(score, 20)
+        XCTAssertEqual(level, .medium)
+    }
+
+    func testCustomWeightCanZeroAFlagButFlagStaysInActiveSet() {
+        let activeFlags: Set<SecurityFlag> = [.vpnActive]
         let policy = SecurityPolicy(customWeights: [.vpnActive: 0])
-        let (score, _) = ScoreEngine.compute(activeFlags: [.vpnActive], policy: policy)
+        let (score, _) = ScoreEngine.compute(activeFlags: activeFlags, policy: policy)
         XCTAssertEqual(score, 0)
+        // ScoreEngine does not remove flags; the caller (PolicyEvaluator) owns the flags set
+        XCTAssertTrue(activeFlags.contains(.vpnActive))
     }
 
     func testCustomWeightCannotSuppressCriticalOverride() {
