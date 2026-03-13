@@ -125,6 +125,7 @@ final class DeviceIntegrityModuleTests: XCTestCase {
         let module = TestableDeviceIntegrityModule(config: SecurityConfig(), bridge: bridge)
         let flags = await module.check()
         XCTAssertTrue(flags.contains(.fridaDetected))
+        XCTAssertFalse(flags.contains(.substrateDetected), "Substrate flag must not fire when only frida bridge returns non-zero")
     }
 
     func testFridaNotDetectedOnCleanDevice() async {
@@ -139,6 +140,7 @@ final class DeviceIntegrityModuleTests: XCTestCase {
         let module = TestableDeviceIntegrityModule(config: SecurityConfig(), bridge: bridge)
         let flags = await module.check()
         XCTAssertTrue(flags.contains(.substrateDetected))
+        XCTAssertFalse(flags.contains(.fridaDetected), "Frida flag must not fire when only substrate bridge returns non-zero")
     }
 
     func testSubstrateNotDetectedOnCleanDevice() async {

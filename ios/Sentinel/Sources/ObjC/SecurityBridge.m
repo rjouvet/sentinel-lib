@@ -186,6 +186,10 @@ static int checkDyldForSubstrate(void) {
     return 0;
 }
 
+// NOTE: Some library names here (e.g. MobileSubstrate, TweakInject, libhooker) also appear
+// in checkDyldForJailbreak(). This overlap is intentional: on a device where both
+// deviceJailbroken and substrateDetected fire, the cumulative score reflects a higher
+// confidence threat level. SubstrateLoader and Orion are substrate-exclusive signals.
 int sec_check_substrate(void) {
 #if TARGET_OS_SIMULATOR
     return 0; // Not meaningful on simulator
