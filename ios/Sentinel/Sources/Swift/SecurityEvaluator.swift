@@ -12,7 +12,11 @@ public final class SecurityEvaluator: SecurityEvaluating {
         self.config = config
         self.policy = policy
         // Prevent debugger attachment after evaluator is instantiated
+        #if !DEBUG
+        // PT_DENY_ATTACH prevents debugger attachment after this point.
+        // Only active in release builds — development builds skip this to allow debugging.
         sec_deny_attach()
+        #endif
     }
 
     public func evaluate() async -> SecurityReport {

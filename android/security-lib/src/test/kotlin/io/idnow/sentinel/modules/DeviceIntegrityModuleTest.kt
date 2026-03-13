@@ -172,6 +172,9 @@ class DeviceIntegrityModuleTest {
         val module = DeviceIntegrityModule(SecurityConfig())
         val flags = module.check()
         assertTrue(SecurityFlag.DEBUGGER_ATTACHED in flags)
+        assertFalse(SecurityFlag.FRIDA_DETECTED in flags)
+        assertFalse(SecurityFlag.XPOSED_DETECTED in flags)
+        assertFalse(SecurityFlag.DEVICE_ROOTED in flags)
     }
 
     @Test

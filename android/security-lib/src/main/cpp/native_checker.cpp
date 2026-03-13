@@ -11,6 +11,7 @@
 #include <sys/system_properties.h>
 #include <sys/ptrace.h>
 #include <errno.h>
+#include <pthread.h>
 #include "string_vault.h"
 
 // Bitmask values for checkRoot() return
@@ -213,14 +214,23 @@ static int checkTracerPid() {
     return found;
 }
 
-static int checkPtrace() {
-    // ptrace(PTRACE_TRACEME) returns -1 with EPERM if already being traced
+static int g_ptrace_result = 0;
+static pthread_once_t g_ptrace_once = PTHREAD_ONCE_INIT;
+
+static void runPtraceCheck() {
+    // PTRACE_TRACEME returns -1 with EPERM if a tracer is already attached.
+    // It sets PT_TRACED on success, so it can only be called once per process.
     if (ptrace(PTRACE_TRACEME, 0, 0, 0) == -1) {
-        return (errno == EPERM) ? 1 : 0;
+        g_ptrace_result = (errno == EPERM) ? 1 : 0;
     }
-    // Successfully claimed PTRACE_TRACEME — undo it
-    ptrace(PTRACE_DETACH, 0, 0, 0);
-    return 0;
+    // On success: no debugger at call time. Result stays 0.
+    // NOTE: PT_TRACED is now set; the TracerPid check handles detection of
+    // debuggers that attach after this point.
+}
+
+static int checkPtrace() {
+    pthread_once(&g_ptrace_once, runPtraceCheck);
+    return g_ptrace_result;
 }
 
 extern "C" {
