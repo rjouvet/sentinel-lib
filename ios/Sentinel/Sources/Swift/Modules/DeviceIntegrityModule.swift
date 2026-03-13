@@ -36,7 +36,10 @@ internal final class DeviceIntegrityModule: SecurityModule {
         let substrateResult = sec_check_substrate()
         if substrateResult != 0 { flags.insert(.substrateDetected) }
 
-        // Debugger (S-013), Tamper (S-015) added in later stories
+        let debuggerResult = sec_check_debugger()
+        if debuggerResult != 0 { flags.insert(.debuggerAttached) }
+
+        // Tamper (S-015) added in later stories
 
         return flags
     }

@@ -38,7 +38,10 @@ internal class DeviceIntegrityModule(
         val xposedNative = AndroidBridge.checkXposed() != 0
         if (xposedKotlin || xposedNative) flags.add(SecurityFlag.XPOSED_DETECTED)
 
-        // Debugger (S-013), Tamper (S-014) added in later stories
+        val debuggerResult = AndroidBridge.checkDebugger()
+        if (debuggerResult != 0) flags.add(SecurityFlag.DEBUGGER_ATTACHED)
+
+        // Tamper (S-014) added in later stories
 
         return flags
     }

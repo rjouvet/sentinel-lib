@@ -9,6 +9,8 @@
 #include <stdio.h>
 #include <cstring>
 #include <sys/system_properties.h>
+#include <sys/ptrace.h>
+#include <errno.h>
 #include "string_vault.h"
 
 // Bitmask values for checkRoot() return
@@ -21,6 +23,10 @@
 #define FRIDA_TCP_PORT   (1 << 0)
 #define FRIDA_MAPS_SCAN  (1 << 1)
 #define FRIDA_NAMED_PIPE (1 << 2)
+
+// Bitmask values for checkDebugger() return
+#define DEBUGGER_TRACER_PID (1 << 0)
+#define DEBUGGER_PTRACE     (1 << 1)
 
 static bool checkSuBinary() {
     // Decode and check each su path
@@ -183,6 +189,40 @@ static int checkFridaNamedPipe() {
     return (access(pipePath, F_OK) == 0) ? 1 : 0;
 }
 
+static int checkTracerPid() {
+    char statusPath[32];
+    DEOBFSTR(OBF_PROC_STATUS, statusPath);
+    FILE* f = fopen(statusPath, "r");
+    if (!f) return 0;
+
+    char line[128];
+    char tracerKey[16];
+    DEOBFSTR(OBF_TRACER_PID, tracerKey);
+
+    int found = 0;
+    while (fgets(line, sizeof(line), f)) {
+        if (strstr(line, tracerKey)) {
+            // Parse the integer after "TracerPid:\t"
+            const char* p = line + strlen(tracerKey);
+            while (*p == ' ' || *p == '\t') ++p;
+            if (*p != '0' && *p != '\n' && *p != '\0') found = 1;
+            break;
+        }
+    }
+    fclose(f);
+    return found;
+}
+
+static int checkPtrace() {
+    // ptrace(PTRACE_TRACEME) returns -1 with EPERM if already being traced
+    if (ptrace(PTRACE_TRACEME, 0, 0, 0) == -1) {
+        return (errno == EPERM) ? 1 : 0;
+    }
+    // Successfully claimed PTRACE_TRACEME — undo it
+    ptrace(PTRACE_DETACH, 0, 0, 0);
+    return 0;
+}
+
 extern "C" {
 
 JNIEXPORT jint JNICALL
@@ -206,7 +246,10 @@ Java_io_idnow_sentinel_bridge_AndroidBridge_checkFrida(JNIEnv*, jobject) {
 
 JNIEXPORT jint JNICALL
 Java_io_idnow_sentinel_bridge_AndroidBridge_checkDebugger(JNIEnv*, jobject) {
-    return 0; // Stub — S-013
+    jint result = 0;
+    if (checkTracerPid()) result |= DEBUGGER_TRACER_PID;
+    if (checkPtrace())    result |= DEBUGGER_PTRACE;
+    return result;
 }
 
 JNIEXPORT jint JNICALL

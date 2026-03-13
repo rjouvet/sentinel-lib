@@ -48,3 +48,7 @@ static constexpr auto OBF_FRIDA_PIPE      = OBFSTR("/tmp/frida-");
 // Xposed/LSPosed indicator strings (S-011)
 static constexpr auto OBF_XPOSED_BRIDGE  = OBFSTR("XposedBridge");
 static constexpr auto OBF_LSPOSED        = OBFSTR("LSPosed");
+
+// Anti-debug indicator strings (S-013)
+static constexpr auto OBF_PROC_STATUS  = OBFSTR("/proc/self/status");
+static constexpr auto OBF_TRACER_PID   = OBFSTR("TracerPid:");

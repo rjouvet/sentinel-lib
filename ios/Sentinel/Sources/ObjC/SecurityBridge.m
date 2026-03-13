@@ -2,12 +2,19 @@
 #import "string_vault.h"
 #include <TargetConditionals.h>
 #include <sys/stat.h>
+#include <sys/sysctl.h>
+#include <sys/types.h>
+#include <sys/ptrace.h>
 #include <unistd.h>
 #include <stdio.h>
 #include <dlfcn.h>
 #include <stdlib.h>
 #include <string.h>
 #include <mach-o/dyld.h>
+
+#ifndef PT_DENY_ATTACH
+#define PT_DENY_ATTACH 31
+#endif
 
 // Bitmask bits for sec_check_jailbreak return value
 #define JB_FILE_PATH      (1 << 0)
@@ -199,7 +206,19 @@ int sec_check_substrate(void) {
 }
 
 int sec_check_debugger(void) {
-    return 0; // Stub — S-013
+    // Check P_TRACED flag via sysctl
+    struct kinfo_proc info;
+    info.kp_proc.p_flag = 0;
+    int mib[] = { CTL_KERN, KERN_PROC, KERN_PROC_PID, (int)getpid() };
+    size_t size = sizeof(info);
+    sysctl(mib, 4, &info, &size, NULL, 0);
+    return (info.kp_proc.p_flag & P_TRACED) ? 1 : 0;
+}
+
+void sec_deny_attach(void) {
+#if !TARGET_OS_SIMULATOR
+    ptrace(PT_DENY_ATTACH, 0, 0, 0);
+#endif
 }
 
 int sec_check_signature(void) {

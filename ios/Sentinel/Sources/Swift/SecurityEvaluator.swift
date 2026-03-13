@@ -11,6 +11,8 @@ public final class SecurityEvaluator: SecurityEvaluating {
     ) {
         self.config = config
         self.policy = policy
+        // Prevent debugger attachment after evaluator is instantiated
+        sec_deny_attach()
     }
 
     public func evaluate() async -> SecurityReport {

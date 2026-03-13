@@ -9,6 +9,7 @@ internal protocol DeviceBridging {
     func checkSimulator() -> Int32
     func checkFrida() -> Int32
     func checkSubstrate() -> Int32
+    func checkDebugger() -> Int32
 }
 
 /// Production implementation calling through to real C functions.
@@ -17,6 +18,7 @@ internal struct RealDeviceBridge: DeviceBridging {
     func checkSimulator() -> Int32 { Int32(sec_check_simulator()) }
     func checkFrida() -> Int32 { Int32(sec_check_frida()) }
     func checkSubstrate() -> Int32 { Int32(sec_check_substrate()) }
+    func checkDebugger() -> Int32 { Int32(sec_check_debugger()) }
 }
 
 /// Test double — returns configurable values without calling native code.
@@ -25,10 +27,12 @@ internal struct MockDeviceBridge: DeviceBridging {
     var simulatorResult: Int32 = 0
     var fridaResult: Int32 = 0
     var substrateResult: Int32 = 0
+    var debuggerResult: Int32 = 0
     func checkJailbreak() -> Int32 { jailbreakResult }
     func checkSimulator() -> Int32 { simulatorResult }
     func checkFrida() -> Int32 { fridaResult }
     func checkSubstrate() -> Int32 { substrateResult }
+    func checkDebugger() -> Int32 { debuggerResult }
 }
 
 // MARK: - Testable variant of DeviceIntegrityModule
@@ -61,6 +65,7 @@ internal final class TestableDeviceIntegrityModule: SecurityModule {
             flags.insert(.fridaDetected)
         }
         if bridge.checkSubstrate() != 0 { flags.insert(.substrateDetected) }
+        if bridge.checkDebugger() != 0 { flags.insert(.debuggerAttached) }
         return flags
     }
 }
@@ -148,5 +153,21 @@ final class DeviceIntegrityModuleTests: XCTestCase {
         let module = TestableDeviceIntegrityModule(config: SecurityConfig(), bridge: bridge)
         let flags = await module.check()
         XCTAssertFalse(flags.contains(.substrateDetected))
+    }
+
+    func testDebuggerAttachedWhenBridgeReturnsNonZero() async {
+        let bridge = MockDeviceBridge(debuggerResult: 1)
+        let module = TestableDeviceIntegrityModule(config: SecurityConfig(), bridge: bridge)
+        let flags = await module.check()
+        XCTAssertTrue(flags.contains(.debuggerAttached))
+        XCTAssertFalse(flags.contains(.fridaDetected))
+        XCTAssertFalse(flags.contains(.substrateDetected))
+    }
+
+    func testDebuggerNotDetectedOnCleanDevice() async {
+        let bridge = MockDeviceBridge(debuggerResult: 0)
+        let module = TestableDeviceIntegrityModule(config: SecurityConfig(), bridge: bridge)
+        let flags = await module.check()
+        XCTAssertFalse(flags.contains(.debuggerAttached))
     }
 }
