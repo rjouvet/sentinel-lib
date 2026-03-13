@@ -25,7 +25,8 @@ let package = Package(
             linkerSettings: [
                 .linkedFramework("Security"),
                 .linkedFramework("DeviceCheck"),
-                .linkedFramework("Vision")
+                .linkedFramework("Vision"),
+                .linkedFramework("CoreML")
             ]
         ),
         .testTarget(

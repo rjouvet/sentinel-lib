@@ -1,5 +1,7 @@
 import AVFoundation
+import CoreML
 import CoreMotion
+import CoreVideo
 import Foundation
 import SentinelObjC
 import Vision
@@ -203,7 +205,27 @@ public final class SecurityEvaluator: SecurityEvaluating {
             CameraIntegrityModule(config: config),
             ScreenIntegrityModule(config: config),
             NetworkIntegrityModule(config: config),
-            SensorIntegrityModule(config: config)
+            SensorIntegrityModule(config: config),
+            LivenessModule(config: config)
         ]
+    }
+
+    // MARK: - Liveness (S-042)
+
+    /// Evaluate liveness for a single CVPixelBuffer frame.
+    /// Returns .livenessCheckFailed if score < 0.5 or no face detected.
+    /// Returns empty if enableLiveness is false or livenessModelPath is nil.
+    public func evaluateLiveness(_ pixelBuffer: CVPixelBuffer) async -> Set<SecurityFlag> {
+        guard config.enableLiveness, let modelPath = config.livenessModelPath else { return [] }
+        let modelURL = URL(fileURLWithPath: modelPath)
+        let preprocessor = FaceCropPreprocessor()
+        guard let cropped = preprocessor.detectAndCrop(pixelBuffer) else {
+            return [.livenessCheckFailed]
+        }
+        guard let engine = try? LivenessInferenceEngine(modelURL: modelURL) else {
+            return [.livenessCheckFailed]
+        }
+        let score = await engine.runInference(pixelBuffer: cropped)
+        return score < 0.5 ? [.livenessCheckFailed] : []
     }
 }

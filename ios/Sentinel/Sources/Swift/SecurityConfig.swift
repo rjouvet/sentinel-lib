@@ -13,6 +13,8 @@ public struct SecurityConfig {
     public let enableAttestation: Bool
     public let pinnedCertificateSHA256: [String]
     public let attestationNonce: Data?
+    public let enableLiveness: Bool
+    public let livenessModelPath: String?
 
     public init(
         enableJailbreakCheck: Bool = true,
@@ -24,7 +26,9 @@ public struct SecurityConfig {
         enableSensorCheck: Bool = true,
         enableAttestation: Bool = false,
         pinnedCertificateSHA256: [String] = [],
-        attestationNonce: Data? = nil
+        attestationNonce: Data? = nil,
+        enableLiveness: Bool = false,
+        livenessModelPath: String? = nil
     ) {
         self.enableJailbreakCheck = enableJailbreakCheck
         self.enableSimulatorCheck = enableSimulatorCheck
@@ -36,5 +40,7 @@ public struct SecurityConfig {
         self.enableAttestation = enableAttestation
         self.pinnedCertificateSHA256 = pinnedCertificateSHA256
         self.attestationNonce = attestationNonce
+        self.enableLiveness = enableLiveness
+        self.livenessModelPath = livenessModelPath
     }
 }
