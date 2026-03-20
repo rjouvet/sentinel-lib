@@ -21,7 +21,13 @@
       "Bash(tail *)",
       "Bash(mkdir *)",
       "Bash(cp *)",
-      "Bash(mv *)"
+      "Bash(mv *)",
+      "Bash(*)",
+      "Edit(*)",
+      "Write(*)",
+      "Read(*)",
+      "WebFetch(*)",
+      "TodoWrite(*)"
     ],
     "deny": [
       "Bash(rm -rf /)",
