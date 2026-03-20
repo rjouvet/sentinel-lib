@@ -309,8 +309,10 @@ val policy = SecurityPolicy(
     customWeights = mapOf(SecurityFlag.PROXY_DETECTED to 30),
     blockLevel = RiskLevel.HIGH
 )
-val config = SecurityConfig(policy = policy)
-val sentinel = Sentinel(context, config)
+val config = SecurityConfig()
+val evaluator: SecurityEvaluatorContract = SecurityEvaluator(context, config)
+val report = evaluator.evaluate()
+if (report.isBlocked(policy)) { /* abort */ }
 ```
 
 ### iOS example
@@ -321,6 +323,8 @@ let policy = SecurityPolicy(
     customWeights: [.proxyDetected: 30],
     blockLevel: .high
 )
-let config = SecurityConfig(policy: policy)
-let sentinel = Sentinel(config: config)
+let config = SecurityConfig()
+let evaluator: SecurityEvaluating = SecurityEvaluator(config: config)
+let report = await evaluator.evaluate()
+if report.isBlocked(by: policy) { /* abort */ }
 ```

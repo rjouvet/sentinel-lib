@@ -47,6 +47,6 @@ if report.isBlocked(by: SecurityPolicy()) { /* abort */ }
 
 - [Integration Guide](docs/integration-guide.md) — step-by-step setup for SDK integrators
 - [API Reference](docs/api-reference.md) — all public types and methods
-- [Security Flags](docs/security-flags.md) — all 25 flags, weights, score engine, customisation
+- [Security Flags](docs/security-flags.md) — security flags reference (25 Android / 24 iOS), weights, score engine, customisation
 - [Architecture Overview](docs/architecture/overview.md) — layer diagram, module map, ADR index
 - [Changelog](CHANGELOG.md)
