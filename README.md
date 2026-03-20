@@ -9,7 +9,7 @@ Zero-UI · Zero-network · Zero-PII · Embeds into your identity verification SD
 
 ## What it does
 
-Sentinel is a dual-platform security utility library that detects fraud signals on Android and iOS devices. It runs a set of detection modules — device integrity, camera integrity, network integrity, screen integrity, sensor integrity, platform attestation, and liveness — and aggregates the results into a `SecurityReport` with a 0–100 risk score. It contains no UI, makes no network calls of its own, and collects no personal data.
+Sentinel is a dual-platform security utility library that detects fraud signals on Android and iOS devices. It runs seven detection modules — device integrity, camera integrity, network integrity, screen integrity, sensor integrity, platform attestation, and liveness — and aggregates their results into a `SecurityReport` with a 0–100 risk score and a `RiskLevel` (LOW / MEDIUM / HIGH / CRITICAL). It contains no UI, makes no network calls of its own, and collects no personal data.
 
 ## Quickstart
 

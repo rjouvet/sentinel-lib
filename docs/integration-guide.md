@@ -277,6 +277,8 @@ when (result) {
 // Import: io.idnow.sentinel.liveness.*
 ```
 
+> **Android import note:** `ChallengeResult` and `ChallengeType` are in the `io.idnow.sentinel.liveness` subpackage. You must import `io.idnow.sentinel.liveness.*` in addition to `io.idnow.sentinel.*`.
+
 **iOS (Swift)**
 
 ```swift
