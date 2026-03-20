@@ -26,8 +26,8 @@ both platforms, though some enum names differ between Kotlin and Swift (see mast
 | Emulator / simulator | `DEVICE_EMULATOR` | `deviceSimulator` | DeviceIntegrity | 25 | Both | Different names per platform |
 | App tampered | `APP_TAMPERED` | `appTampered` | DeviceIntegrity | 40 | Both | Always forces CRITICAL |
 | Frida detected | `FRIDA_DETECTED` | `fridaDetected` | DeviceIntegrity | 35 | Both | Always forces >= HIGH |
-| Xposed detected | `XPOSED_DETECTED` | `xposedDetected` | DeviceIntegrity | 30 | Both | |
-| Substrate detected | `SUBSTRATE_DETECTED` | `substrateDetected` | DeviceIntegrity | 30 | Both | Android enum exists; only emitted on iOS |
+| Xposed detected | `XPOSED_DETECTED` | `xposedDetected` | DeviceIntegrity | 30 | Android | iOS enum exists; only emitted on Android |
+| Substrate detected | `SUBSTRATE_DETECTED` | `substrateDetected` | DeviceIntegrity | 30 | iOS | Android enum exists; only emitted on iOS |
 | Debugger attached | `DEBUGGER_ATTACHED` | `debuggerAttached` | DeviceIntegrity | 30 | Both | |
 | Device integrity failed | `DEVICE_INTEGRITY_FAILED` | `deviceIntegrityFailed` | PlatformAttestation | 40 | Both | Always forces >= HIGH; only fires when `enableAttestation = true` |
 | Bootloader unlocked | `BOOTLOADER_UNLOCKED` | `bootloaderUnlocked` | DeviceIntegrity | 25 | Both | |
@@ -90,15 +90,15 @@ Recommended response: **Block**.
 
 ---
 
-**`XPOSED_DETECTED` / `xposedDetected`** [Both]
-XposedBridge class or LSPosed found in loaded modules (Android); iOS enum exists for
-completeness.
+**`XPOSED_DETECTED` / `xposedDetected`** [Android]
+XposedBridge class or LSPosed found in loaded modules. iOS enum exists but is not emitted
+by the current iOS module.
 False-positive risk: Low.
 Recommended response: **Block**.
 
 ---
 
-**`SUBSTRATE_DETECTED` / `substrateDetected`** [Both]
+**`SUBSTRATE_DETECTED` / `substrateDetected`** [iOS]
 MobileSubstrate / libhooker dylibs present in process. Emitted only on iOS; Android enum
 exists but is not emitted by the current Android module.
 False-positive risk: Low.
