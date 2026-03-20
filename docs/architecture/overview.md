@@ -33,7 +33,7 @@ graph TD
 
 | Module | Platform | Flags Emitted | Key Notes |
 |--------|----------|---------------|-----------|
-| DeviceIntegrityModule | Both | `DEVICE_ROOTED` [Android only], `DEVICE_EMULATOR` [Android] / `deviceSimulator` [iOS], `DEVICE_JAILBROKEN` / `deviceJailbroken`, `APP_TAMPERED`, `FRIDA_DETECTED`, `XPOSED_DETECTED`, `SUBSTRATE_DETECTED`, `DEBUGGER_ATTACHED`, `BOOTLOADER_UNLOCKED`, `USB_DEBUGGING_ENABLED`, `DEVELOPMENT_BUILD` | JNI/native checks for root, Frida ports, process maps |
+| DeviceIntegrityModule | Both | `DEVICE_ROOTED` [Android only], `DEVICE_EMULATOR` [Android] / `deviceSimulator` [iOS], `DEVICE_JAILBROKEN` / `deviceJailbroken`, `APP_TAMPERED`, `FRIDA_DETECTED`, `XPOSED_DETECTED`, `SUBSTRATE_DETECTED` [iOS only], `DEBUGGER_ATTACHED`, `BOOTLOADER_UNLOCKED`, `USB_DEBUGGING_ENABLED`, `DEVELOPMENT_BUILD` | JNI/native checks for root, Frida ports, process maps |
 | CameraIntegrityModule | Both | `VIRTUAL_CAMERA`, `CAMERA_METADATA_SUSPICIOUS`, `VIDEO_INJECTION_SUSPECTED` | Uses pure-value internal methods to bypass Camera2 API stubs in JVM unit tests |
 | NetworkIntegrityModule | Both | `PROXY_DETECTED`, `VPN_ACTIVE`, `USER_CA_INSTALLED` | |
 | ScreenIntegrityModule | Both | `SCREEN_CAPTURED`, `OVERLAY_DETECTED`, `ACCESSIBILITY_ACTIVE` | |
@@ -47,9 +47,9 @@ graph TD
 
 The aggregation pipeline has three internal steps:
 
-1. **`SignalAggregator`** — runs all enabled modules in parallel using Kotlin coroutines (`async`/`coroutineScope` on Android, async tasks on iOS). Each module runs under its own `timeoutMs` budget (default 150 ms). If a module throws or times out, it returns an empty set silently — no exception propagates, no crash occurs. See `SignalAggregator.kt` for the implementation.
+1. **`SignalAggregator`** — runs all enabled modules in parallel using Kotlin coroutines (`async`/`coroutineScope` on Android, async tasks on iOS). Each enabled module runs in parallel. Android: each module has a `timeoutMs` property (default 150 ms). iOS: a fixed 150 ms timeout is applied per module by `SignalAggregator`. Failed modules return an empty set silently — they do not crash the evaluation. See `SignalAggregator.kt` / `SignalAggregator.swift` for the implementation.
 
-2. **`ScoreEngine`** — receives the merged flag set and computes a risk score (0–100) by summing weighted flag values, capped at 100. Override rules can force the score to a fixed value regardless of individual weights. See [../security-flags.md](../security-flags.md) for the full weight table.
+2. **`ScoreEngine`** — receives the merged flag set and computes a risk score (0–100) by summing weighted flag values, capped at 100. Override rules may force `RiskLevel` higher than the score alone would produce: `APP_TAMPERED` always produces `CRITICAL`; `FRIDA_DETECTED` or `DEVICE_INTEGRITY_FAILED` produce at least `HIGH`; `VIRTUAL_CAMERA` combined with any other flag produces at least `HIGH`. The integer score value is not modified by these overrides. See docs/security-flags.md (created separately) for the full weight table.
 
 3. **`PolicyEvaluator`** — applies the caller-supplied `SecurityPolicy` (`ignoredFlags`, `customWeights`, `blockLevel`) to the raw score and flag set, producing the final `SecurityReport` that is returned to the host SDK.
 
