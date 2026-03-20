@@ -585,13 +585,19 @@ func createPinnedURLSession() -> URLSession
 **Returns:** A `URLSession` configured with a `PinningDelegate` that validates the server's public key hash against `SecurityConfig.pinnedCertificateSHA256`. Returns `URLSession(configuration: .default)` (no pinning) if `pinnedCertificateSHA256` is empty.
 
 **Notes:**
-- Each entry in `pinnedCertificateSHA256` must be the SHA-256 base64 hash of the DER-encoded SubjectPublicKeyInfo. The delegate computes this hash from the live `SecTrust` and compares it against the pinned set at challenge time.
+- Each entry in `pinnedCertificateSHA256` must be the SHA-256 base64 hash of the **raw public key bytes** returned by `SecKeyCopyExternalRepresentation` — this is NOT the DER-encoded SubjectPublicKeyInfo. The delegate calls `SecCertificateCopyKey` then `SecKeyCopyExternalRepresentation` on the leaf certificate from the live `SecTrust`, hashes those raw bytes, and compares against the pinned set.
 - iOS does not require a hostname parameter; the pinning delegate is invoked for any server trust challenge that the session receives.
 - Supply at least 2 hashes (leaf + backup) to allow certificate rotation without an app update.
 
+> **Warning:** Android (OkHttp SPKI) and iOS (raw key bytes) produce **different** pin hashes for the same certificate. Do not share pin values between platforms.
+
 ### Pin Extraction
 
-Use this command to extract a SHA-256 public key pin from a PEM certificate:
+The two platforms hash different byte sequences, so pin values must be extracted separately for each.
+
+#### Android
+
+OkHttp 4.x performs SPKI pinning. Use this command to extract the pin from a PEM certificate:
 
 ```bash
 openssl x509 -in cert.pem -pubkey -noout | \
@@ -600,7 +606,26 @@ openssl x509 -in cert.pem -pubkey -noout | \
   base64
 ```
 
-The output is the value to place in `pinnedCertificates` (Android) or `pinnedCertificateSHA256` (iOS).
+The output is the value to place in `pinnedCertificates`.
+
+#### iOS
+
+The iOS `NetworkSecurityHelper` hashes the raw public key bytes returned by `SecKeyCopyExternalRepresentation`, not the full SPKI structure. For EC P-256 keys (65-byte uncompressed point), you can approximate those bytes with:
+
+```bash
+# Extracts raw EC P-256 public key bytes (65-byte uncompressed format) and computes SHA-256.
+# Matches what SecKeyCopyExternalRepresentation returns for EC P-256 keys.
+openssl x509 -in cert.pem -noout -pubkey | \
+  openssl ec -pubin -outform DER 2>/dev/null | tail -c 65 | \
+  openssl dgst -sha256 -binary | \
+  base64
+```
+
+The output is the value to place in `pinnedCertificateSHA256`.
+
+> **Warning:** The command above works only for EC P-256 keys (65-byte uncompressed format). For RSA keys the byte layout returned by `SecKeyCopyExternalRepresentation` differs from what `tail -c` can reliably extract — use Apple's `CryptoKit` or `Security` framework directly to obtain the identical bytes.
+
+> **Note:** Because Android pins SPKI bytes and iOS pins raw key bytes, the hash values will differ even for the same certificate. Always derive pin values independently for each platform.
 
 ---
 
