@@ -1,1 +1,102 @@
+# Git worktrees
 .worktrees/
+
+# ──────────────────────────────────────────
+# OS
+# ──────────────────────────────────────────
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# ──────────────────────────────────────────
+# IDE / editors
+# ──────────────────────────────────────────
+
+# JetBrains (Android Studio, IntelliJ)
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# VS Code
+.vscode/
+
+# Xcode
+xcuserdata/
+*.xccheckout
+*.xcscmblueprint
+DerivedData/
+*.hmap
+*.ipa
+
+# ──────────────────────────────────────────
+# Android / Gradle
+# ──────────────────────────────────────────
+
+# Build outputs
+android/**/build/
+android/**/*.apk
+android/**/*.aab
+android/**/*.aar
+
+# Local Gradle config (machine-specific)
+local.properties
+android/local.properties
+
+# Gradle wrapper (keep gradlew + gradle-wrapper.jar, ignore caches)
+.gradle/
+android/.gradle/
+
+# ──────────────────────────────────────────
+# iOS / Xcode / Swift
+# ──────────────────────────────────────────
+
+# Swift Package Manager build
+ios/.build/
+.build/
+.swiftpm/
+
+# Xcode derived data and user state
+ios/**/xcuserdata/
+ios/**/DerivedData/
+ios/**/*.xccheckout
+ios/**/*.xcscmblueprint
+
+# CocoaPods (not used here, but safe to exclude)
+Pods/
+Podfile.lock
+
+# ──────────────────────────────────────────
+# NDK / CMake
+# ──────────────────────────────────────────
+
+android/**/.cxx/
+android/**/obj/
+
+# ──────────────────────────────────────────
+# Secrets & local config
+# ──────────────────────────────────────────
+
+*.env
+*.env.local
+google-services.json
+GoogleService-Info.plist
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.cer
+*.mobileprovision
